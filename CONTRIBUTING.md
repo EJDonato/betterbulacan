@@ -1,6 +1,6 @@
 # Contributing to Better Bulacan
 
-Salamat for helping! Better Bulacan is a volunteer, nonpartisan community project. **Nobody is assigned work and nobody is pressured to contribute.** Pick what you want, when you can.
+Thanks for helping! Better Bulacan is a volunteer, nonpartisan community project. **Nobody is assigned work and nobody is pressured to contribute.** Pick what you want, when you can.
 
 You don't need to be a developer. We also need help with **data** (gathering and checking government info), **content** (writing and translating), **design** and **testing**.
 
@@ -74,4 +74,4 @@ Be kind and respectful. This is a nonpartisan project: no campaigning, no promot
 
 ## Questions?
 
-Ask on our Discord (ask a maintainer for the invite) or in the issue. Salamat ulit!
+Ask on our Discord (ask a maintainer for the invite) or in the issue. Thanks again!

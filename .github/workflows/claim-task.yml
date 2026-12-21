@@ -52,7 +52,7 @@ jobs:
               }
               if (assignees.length > 0) {
                 await reply(
-                  `@${user} salamat! This task is already taken by @${assignees.join(', @')}. ` +
+                  `@${user} thanks! This task is already taken by @${assignees.join(', @')}. ` +
                   `You can pick another free task, or ask here if they'd like help.`
                 );
                 return;
@@ -67,7 +67,7 @@ jobs:
                 await reply(
                   `@${user} you already have ${openTasks.length} open tasks ` +
                   `(${openTasks.map(i => '#' + i.number).join(', ')}). ` +
-                  `Finish or \`/drop\` one first so there's something left for others. Salamat!`
+                  `Finish or \`/drop\` one first so there's something left for others. Thanks!`
                 );
                 return;
               }
@@ -100,5 +100,5 @@ jobs:
                 owner, repo, issue_number: issue.number, assignees: [user],
               });
               await react('+1');
-              await reply(`No problem, @${user}. Salamat for your time! This task is open for others again.`);
+              await reply(`No problem, @${user}. Thanks for your time! This task is open for others again.`);
             }
