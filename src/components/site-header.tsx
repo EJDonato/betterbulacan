@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -14,20 +14,44 @@ export function SiteHeader() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const linkClass = (href: string) =>
     cn(
-      "block rounded-md px-3 py-2 text-sm font-medium hover:bg-accent",
-      isActive(href) && "bg-accent text-accent-foreground",
+      "flex min-h-11 items-center px-3 text-sm font-medium text-ink hover:bg-navy-tint hover:text-navy-ink",
+      isActive(href) && "bg-navy-tint text-navy-ink",
     );
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = () => {
+      if (desktop.matches) {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, []);
+
   return (
-    <header className="bg-background border-b">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-        <Link href="/" className="text-lg font-semibold tracking-tight">
+    <header className="border-rule bg-paper border-b">
+      <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-3 px-[18px] py-2 md:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="font-heading text-ink flex min-h-11 items-center text-lg font-bold tracking-tight"
+        >
           Better Bulacan
         </Link>
 
         <button
           type="button"
-          className="hover:bg-accent rounded-md p-2 md:hidden"
+          className="text-ink hover:bg-navy-tint inline-flex size-11 items-center justify-center lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -36,7 +60,7 @@ export function SiteHeader() {
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map(({ href, label }) => (
             <Link
               key={href}
@@ -51,12 +75,16 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="border-t px-4 py-2 md:hidden">
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="border-rule border-t px-[18px] py-2 lg:hidden"
+        >
           {NAV.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
-              className={linkClass(href)}
+              className={cn(linkClass(href), "w-full")}
               aria-current={isActive(href) ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
