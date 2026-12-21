@@ -6,7 +6,7 @@ You don't need to be a developer. We also need help with **data** (gathering and
 
 ## How it works (the short version)
 
-1. **Browse the free tasks** in the [issues list](https://github.com/EJDonato/betterbulacan/issues?q=is%3Aissue%20state%3Aopen%20no%3Aassignee).
+1. **Browse the free tasks** in the [issues list](https://github.com/EJDonato/betterbulacan/issues?q=is%3Aissue%20state%3Aopen%20no%3Aassignee). No assignee means it is free to take.
 2. **Pick one that's free** (no assignee) and comment **`/take`**. A bot assigns it to you.
 3. **Do the work** and open a pull request (PR). Write `Closes #123` in the PR so the task closes when it's merged.
 4. **Changed your mind or got busy?** Comment **`/drop`**. That's completely fine, the task just goes back to the pool.
