@@ -31,7 +31,7 @@ Every piece of data shows **where it came from** and **when a volunteer last che
 
 ## Running it locally
 
-> The project setup is still in progress (see [#2](https://github.com/EJDonato/betterbulacan/issues/2)). These steps will work once it's merged.
+You need [Node.js](https://nodejs.org/) 20 or newer.
 
 ```bash
 git clone https://github.com/EJDonato/betterbulacan.git
@@ -40,7 +40,13 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:3000. Other commands:
+
+- `npm run build`: production build (must pass before a PR is merged)
+- `npm run lint`: check the code with ESLint
+- `npm run format`: format the code with Prettier
+
+Add shadcn/ui components with `npx shadcn@latest add <component>`.
 
 ## How to contribute
 
