@@ -10,9 +10,13 @@ The site's information lives here as plain JSON files, so pages still work when 
 - Each `id` is unique in its file: lowercase words joined by dashes, like `city-of-malolos`.
 - The entries in these files are **examples, not real data**. Replace them with real ones.
 
+## Checking your data
+
+Run `npm run validate:data` before opening a PR. It checks every file against the schemas in `data/schema/`: required fields, date format (`YYYY-MM-DD`), valid links, unique ids, and that each document's `lgu` exists in `lgus.json`. GitHub runs the same check on every PR that touches `data/`.
+
 ## Missing a field?
 
-This format is a starting point. If your source has information that doesn't fit, put it in `notes` and open an issue or PR proposing a new field. Your PR can add the field to the entries and to this README. A maintainer reviews it.
+This format is a starting point. Unknown fields are rejected on purpose, so a new field is always a deliberate change. If your source has information that doesn't fit, put it in `notes` for now and propose the field in a PR. That PR adds it to the schema in `data/schema/`, the entries and this README. A maintainer reviews it.
 
 ## `lgus.json`: cities and municipalities
 

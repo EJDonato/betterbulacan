@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "type": {
+        "enum": ["city", "municipality"]
+      },
+      "website": {
+        "type": "string",
+        "format": "uri"
+      },
+      "better_lgu_url": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "contact": {
+        "type": "string"
+      },
+      "notes": {
+        "type": "string"
+      },
+      "source_url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "last_checked": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      }
+    },
+    "required": ["id", "name", "type", "source_url", "last_checked"],
+    "additionalProperties": false
+  }
+}
