@@ -1,0 +1,17 @@
+[
+  {
+    "id": "example-service",
+    "name": "Example service (not real data)",
+    "category": "Example category",
+    "requirements": ["First requirement, as written in the source", "Second requirement"],
+    "steps": ["First step, as written in the source", "Second step"],
+    "fees": "As written in the source, for example: PHP 100.00",
+    "processing_time": "As written in the source, for example: 3 working days",
+    "office": "Office that handles it",
+    "contact": "Phone, email or address",
+    "notes": "",
+    "source_url": "https://example.com/citizens-charter.pdf",
+    "source_page": "12",
+    "last_checked": "2026-12-21"
+  }
+]
