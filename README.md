@@ -6,7 +6,7 @@ Better Bulacan is a **nonpartisan, volunteer civic-tech community** for the prov
 
 > ⚠️ **This is a community project, not an official government website.** We are independent of any politician, party or government office.
 
-**Status:** Early development. We're building the first version (MVP) now.
+**Status:** Early development. We're building the first version (MVP) now. Live site: https://betterbulacan.vercel.app
 
 ## What we're building
 
