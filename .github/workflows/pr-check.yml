@@ -30,15 +30,16 @@ jobs:
             }) : [];
             const existing = comments.find(c => c.body.includes(marker));
 
-            if (linked) {
-              if (existing) await github.rest.issues.deleteComment({ owner, repo, comment_id: existing.id });
-              return;
-            }
-
-            const body = `${marker}\nHi @${pr.user.login}, thanks for the PR! It doesn't link a task yet.\n\n` +
-              `Please edit the description and add \`Closes #123\` (use the number of the task you took), ` +
-              `so the task closes when this is merged. This check re-runs when you save the edit.`;
-            if (canComment && !existing) {
+            // Only talk if this PR failed before (a bot comment exists) or fails now.
+            const body = `${marker}\n` + (linked
+              ? `All good now, @${pr.user.login}. This PR links a task. Thanks for fixing it!`
+              : `Hi @${pr.user.login}, thanks for the PR! It doesn't link a task yet.\n\n` +
+                `Please edit the description and add \`Closes #123\` (use the number of the task you took), ` +
+                `so the task closes when this is merged. This check re-runs when you save the edit.`);
+            if (canComment && existing && existing.body !== body) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else if (canComment && !existing && !linked) {
               await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
             }
+            if (linked) return;
             core.setFailed('PR description must link a task, e.g. "Closes #123".');
