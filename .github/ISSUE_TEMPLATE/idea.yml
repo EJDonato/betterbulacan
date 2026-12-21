@@ -1,0 +1,21 @@
+name: Idea or suggestion
+description: Suggest a feature or improvement for Better Bulacan
+title: "[Idea] "
+labels: ["type: idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you add or change?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it helps
+      description: Who benefits, and how?
+  - type: markdown
+    attributes:
+      value: |
+        Maintainers will review ideas and turn the ones we agree on into tasks. To keep the first version small, many ideas may be saved for after launch.

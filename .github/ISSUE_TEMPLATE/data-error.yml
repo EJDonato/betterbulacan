@@ -1,0 +1,29 @@
+name: Report wrong or outdated info
+description: Tell us if something on the site is incorrect, missing or out of date
+title: "[Data error] "
+labels: ["type: data-error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Salamat for helping keep Better Bulacan accurate! No coding needed. Just tell us what you saw.
+  - type: input
+    id: page
+    attributes:
+      label: Page link
+      description: Copy the address of the page with the problem.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong?
+      placeholder: "Example: The fee for this service is listed as ₱100, but the latest Citizen's Charter says ₱150."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where did you find the correct info? (optional)
+      description: A link to an official source helps us fix it faster.

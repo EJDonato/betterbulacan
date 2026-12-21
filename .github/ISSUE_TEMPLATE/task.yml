@@ -1,0 +1,60 @@
+name: Task
+description: A small piece of work volunteers can pick up (mostly created by maintainers)
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep each task small enough to finish in one PR. Volunteers claim it by commenting `/take`.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of work
+      options:
+        - Feature (code)
+        - Data (gather or check info)
+        - Content (writing or translation)
+        - Design
+        - Docs
+        - Infra / setup
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Page or area
+      options:
+        - Home
+        - Provincial Services
+        - Municipalities & Cities
+        - Transparency
+        - About / Contribute
+        - Whole site
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What needs to be done
+      description: Explain it so someone new to the project understands.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: A short checklist that tells the volunteer they're finished.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Helpful links or files
+      description: Designs, data sources, related issues, examples.
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        **Want this task?** Comment `/take` below. Changed your mind? Comment `/drop`.
