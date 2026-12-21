@@ -11,6 +11,39 @@ You don't need to be a developer. We also need help with **data** (gathering and
 3. **Do the work** and open a pull request (PR). Write `Closes #123` in the PR so the task closes when it's merged.
 4. **Changed your mind or got busy?** Comment **`/drop`**. That's completely fine, the task just goes back to the pool.
 
+## Taking and dropping a task
+
+You claim a task by writing a comment on its issue. A bot reads it and does the rest.
+
+| Comment | What happens |
+| --- | --- |
+| `/take` | The bot assigns the task to you and replies to confirm. |
+| `/drop` | The bot removes you from the task and it goes back to the pool. |
+
+**To take a task**
+
+1. Open an issue that has no assignee.
+2. Write `/take` as a comment, on its own at the start of the comment. Nothing else is needed.
+3. Wait a few seconds. The bot reacts with a rocket and replies "It's yours". Your name now shows under **Assignees**.
+
+**What the bot may say instead**
+
+- *The task is already taken.* Someone else is assigned. Pick another task, or ask in the issue if they'd like help.
+- *You already have 2 open tasks.* Finish or `/drop` one first. The limit is 2 so there's always something left for others.
+- *The task is closed.* Choose an open one.
+- *It couldn't assign you.* A maintainer will assign you manually.
+
+**To drop a task**
+
+Write `/drop` as a comment. The bot unassigns you and the task is open for others again. No explanation needed.
+
+**Good to know**
+
+- The bot only works on issues, not on pull requests.
+- It only reads comments that start with `/take` or `/drop`. Anything else is ignored.
+- Want to try it first? Use the practice issue, "Test: try the claim bot".
+- A bot can't read your mind. If you stop working on a task, `/drop` it so someone else can pick it up.
+
 ## Picking a task
 
 Labels help you find something that fits:
