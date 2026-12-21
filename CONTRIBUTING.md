@@ -8,16 +8,19 @@ You don't need to be a developer. We also need help with **data** (gathering and
 
 1. **Browse the free tasks** in the [issues list](https://github.com/EJDonato/betterbulacan/issues?q=is%3Aissue%20state%3Aopen%20no%3Aassignee). No assignee means it is free to take.
 2. **Pick one that's free** (no assignee) and comment **`/take`**. A bot assigns it to you.
-3. **Do the work** and open a pull request (PR). Write `Closes #123` in the PR so the task closes when it's merged.
+3. **Do the work**, run `npm run check`, and open a pull request (PR). Write `Closes #123` in the PR so the task closes when it's merged.
+
+> **Open an issue first.** Every pull request starts from an issue, even small fixes. If there's no issue for what you want to do, [open one](https://github.com/EJDonato/betterbulacan/issues/new/choose), say what you plan to change and why, and wait for a maintainer to agree before you start. It saves you from doing work that can't be merged.
+
 4. **Changed your mind or got busy?** Comment **`/drop`**. That's completely fine, the task just goes back to the pool.
 
 ## Taking and dropping a task
 
 You claim a task by writing a comment on its issue. A bot reads it and does the rest.
 
-| Comment | What happens |
-| --- | --- |
-| `/take` | The bot assigns the task to you and replies to confirm. |
+| Comment | What happens                                                    |
+| ------- | --------------------------------------------------------------- |
+| `/take` | The bot assigns the task to you and replies to confirm.         |
 | `/drop` | The bot removes you from the task and it goes back to the pool. |
 
 **To take a task**
@@ -28,10 +31,10 @@ You claim a task by writing a comment on its issue. A bot reads it and does the 
 
 **What the bot may say instead**
 
-- *The task is already taken.* Someone else is assigned. Pick another task, or ask in the issue if they'd like help.
-- *You already have 2 open tasks.* Finish or `/drop` one first. The limit is 2 so there's always something left for others.
-- *The task is closed.* Choose an open one.
-- *It couldn't assign you.* A maintainer will assign you manually.
+- _The task is already taken._ Someone else is assigned. Pick another task, or ask in the issue if they'd like help.
+- _You already have 2 open tasks._ Finish or `/drop` one first. The limit is 2 so there's always something left for others.
+- _The task is closed._ Choose an open one.
+- _It couldn't assign you._ A maintainer will assign you manually.
 
 **To drop a task**
 
@@ -48,13 +51,13 @@ Write `/drop` as a comment. The bot unassigns you and the task is open for other
 
 Labels help you find something that fits:
 
-| Label | Meaning |
-| --- | --- |
-| `good first issue` | Small and well explained. Start here. |
-| `help wanted` | We'd especially like a hand with this one. |
-| `mvp` | Part of the first version of the site |
-| `type: feature` / `type: data` / `type: content` / `type: design` | The kind of work: code, data, writing or design |
-| `bug` / `type: data-error` / `type: idea` | Reports from anyone: something broken, wrong info, or a suggestion |
+| Label                                                             | Meaning                                                            |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `good first issue`                                                | Small and well explained. Start here.                              |
+| `help wanted`                                                     | We'd especially like a hand with this one.                         |
+| `mvp`                                                             | Part of the first version of the site                              |
+| `type: feature` / `type: data` / `type: content` / `type: design` | The kind of work: code, data, writing or design                    |
+| `bug` / `type: data-error` / `type: idea`                         | Reports from anyone: something broken, wrong info, or a suggestion |
 
 **No assignee = free to take.** If someone is assigned, they're working on it.
 
@@ -80,9 +83,14 @@ npm run dev
 
 Then:
 
-- Create a branch named after the issue, for example `42-service-detail-page`.
+- Make sure there's an issue for your work, and that you've taken it with `/take`.
+- Create a branch that starts with the kind of work and the issue number, for example `feature/42-service-detail-page` or `data/5-lgu-list` ([all prefixes](docs/project-structure.md#branches)).
+- Write commit messages in [Conventional Commits](https://www.conventionalcommits.org/) style, like BetterGov.ph: `feat(services): add service detail page`, `feat(data): add Malolos to lgus.json`.
+- Follow the folders and naming in [docs/project-structure.md](docs/project-structure.md).
 - Keep PRs small: one task per PR.
 - Build **mobile-first** and check the page on a phone-sized screen.
+- **Run `npm run check` on your computer** and fix anything it reports. Tests and checks run locally. We don't add tests or CI checks to the repo ([why](docs/adr/0002-checks-run-locally-not-in-ci.md)). Test whatever you like on your computer, but leave test files out of the PR.
+- **Credit people only, and disclose AI help.** You're welcome to use AI tools, but don't list them as authors or co-authors. Remove lines like `Co-Authored-By: Claude …` or "Generated with …" before you commit. If an AI tool helped, tick the box and name it in the PR's "AI disclosure" section, as BetterGov.ph asks ([why](docs/adr/0003-no-ai-agents-as-contributors.md)).
 - Fill in the PR template.
 
 For data and content, you can edit files directly in the GitHub website (press `.` on the repo or the pencil icon on a file). If GitHub isn't your thing, post what you found in Discord and someone will help get it in.
