@@ -30,7 +30,7 @@ Labels help you find something that fits:
 - Take **up to 2 tasks at a time**, so there's always something left for others.
 - If you can't continue, comment `/drop` or just say so. No explanation needed.
 - If a task has had **no update for 14 days**, a maintainer may ask in the issue and then free it up for others. It's not a penalty, you can take it again anytime.
-- Unsure about a task? Ask in the issue or on our Discord (ask a maintainer for the invite) before you start.
+- Unsure about a task? Ask in the issue or on [Discord](https://discord.gg/Wm3cD96hWR) before you start.
 
 ## Making a pull request
 
@@ -74,4 +74,4 @@ Be kind and respectful. This is a nonpartisan project: no campaigning, no promot
 
 ## Questions?
 
-Ask on our Discord (ask a maintainer for the invite) or in the issue. Thanks again!
+Ask on [Discord](https://discord.gg/Wm3cD96hWR) or in the issue. Thanks again!
