@@ -26,14 +26,16 @@
       },
       "url": {
         "type": "string",
-        "format": "uri"
+        "format": "uri",
+        "pattern": "^https?://"
       },
       "notes": {
         "type": "string"
       },
       "source_url": {
         "type": "string",
-        "format": "uri"
+        "format": "uri",
+        "pattern": "^https?://"
       },
       "date_added": {
         "type": "string",

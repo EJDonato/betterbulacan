@@ -11,6 +11,8 @@ export type ListItem = {
   href: string;
   external?: boolean;
   lines: string[];
+  // Extra words the search should match but the card does not show.
+  searchText?: string;
   // Values to filter on, keyed by filter name, e.g. { Category: "Health" }.
   filters: Record<string, string>;
   footer?: { label: string; url: string; note: string };
@@ -38,7 +40,7 @@ export function FilterableList({
   const q = query.trim().toLowerCase();
   const shown = items.filter(
     (i) =>
-      (!q || [i.title, ...i.lines].join(" ").toLowerCase().includes(q)) &&
+      (!q || [i.title, ...i.lines, i.searchText ?? ""].join(" ").toLowerCase().includes(q)) &&
       filterNames.every((n) => !picked[n] || i.filters[n] === picked[n]),
   );
 
@@ -98,19 +100,20 @@ export function FilterableList({
                   </Link>
                 )}
               </h2>
-              {i.lines.map((l) => (
-                <p key={l} className="text-ink-2 mt-1 break-words">
+              {i.lines.map((l, n) => (
+                <p key={n} className="text-ink-2 mt-1 break-words">
                   {l}
                 </p>
               ))}
               {i.footer ? (
-                <p className="text-ink-2 mt-3 text-sm break-words">
-                  Source:{" "}
-                  <a href={i.footer.url} className={TEXT_LINK_CLASS} rel="noreferrer">
-                    {i.footer.label}
-                  </a>
-                  {" · "}
-                  {i.footer.note}
+                <p className="text-ink-2 mt-3 flex flex-wrap items-center gap-x-3 text-sm break-words">
+                  <span>
+                    Source:{" "}
+                    <a href={i.footer.url} className={TEXT_LINK_CLASS} rel="noreferrer">
+                      {i.footer.label}
+                    </a>
+                  </span>
+                  <span className="sm:before:mr-3 sm:before:content-['·']">{i.footer.note}</span>
                 </p>
               ) : null}
             </li>

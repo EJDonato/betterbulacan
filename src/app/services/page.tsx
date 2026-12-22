@@ -18,6 +18,7 @@ const items: ListItem[] = services.map((s) => ({
     s.fees && `Fees: ${s.fees}`,
     s.processing_time && `Processing time: ${s.processing_time}`,
   ].filter((l): l is string => !!l),
+  searchText: [...(s.requirements ?? []), ...(s.steps ?? [])].join(" "),
   filters: { Category: s.category ?? "" },
 }));
 
