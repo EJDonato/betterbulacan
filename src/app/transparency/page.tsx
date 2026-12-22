@@ -1,10 +1,19 @@
-export const metadata = { title: "Transparency" };
+import type { Metadata } from "next";
+import { PageMasthead } from "@/components/page-masthead";
+
+export const metadata: Metadata = {
+  title: "Transparency",
+  description:
+    "Public documents from Bulacan, including Citizen's Charters and budget disclosures, with their official sources.",
+};
 
 export default function Page() {
   return (
-    <main className="mx-auto max-w-5xl p-4">
-      <h1 className="text-3xl font-semibold tracking-tight">Transparency</h1>
-      <p className="mt-2">Coming soon.</p>
+    <main>
+      <PageMasthead
+        title="Transparency"
+        lede="Citizen's Charters, budgets, and other public documents, with a link to each official source. This library is still being filled in."
+      />
     </main>
   );
 }
