@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageMasthead } from "@/components/page-masthead";
+import { Compass, MapPin, Users } from "lucide-react";
 import { CONTRIBUTE_URL, DISCORD_URL, REPO_URL, TEXT_LINK_CLASS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,16 +26,45 @@ const QUICK_LINKS = [
   },
 ];
 
+const heroButton =
+  "inline-flex min-h-12 items-center gap-2 px-5 text-base font-semibold hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
 const wrap = "mx-auto max-w-[1040px] px-[18px] py-10 md:px-6 md:py-12 lg:px-8";
 
 export default function Home() {
   return (
     <main>
-      <PageMasthead
-        variant="hero"
-        title="Find Bulacan government information in one place"
-        lede="Better Bulacan is a community project that gathers provincial services, city and town links, and public documents. We are not an official government website."
-      />
+      <section className="from-navy-2 to-navy-ink flex min-h-[calc(100svh-6rem)] items-center bg-linear-to-br text-white">
+        <div className="mx-auto w-full max-w-[1040px] px-[18px] py-12 md:px-6 lg:px-8">
+          <p className="text-sm font-bold tracking-[0.12em] uppercase md:text-base">
+            Independent. Community-built. For Bulacan.
+          </p>
+          <h1 className="font-heading mt-5 text-[clamp(2.25rem,6vw,4rem)] leading-[1.05] font-bold tracking-tight break-words">
+            Find Bulacan government information in one place.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed md:text-xl">
+            Better Bulacan is a community project that gathers provincial services, city and town
+            links, and public documents. We are not an official government website.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/services" className={`${heroButton} text-navy-ink bg-white`}>
+              <Compass aria-hidden="true" className="size-5" />
+              Browse Provincial Services
+            </Link>
+            <Link href="/lgus" className={`${heroButton} border-2 border-white text-white`}>
+              <MapPin aria-hidden="true" className="size-5" />
+              Find your city or town
+            </Link>
+          </div>
+          <Link
+            href={CONTRIBUTE_URL}
+            className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <Users aria-hidden="true" className="size-5" />
+            Volunteer
+          </Link>
+        </div>
+      </section>
 
       <section className={wrap} aria-labelledby="start">
         <h2 id="start" className="text-ink text-2xl font-semibold">
