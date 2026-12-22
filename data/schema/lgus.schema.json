@@ -17,13 +17,15 @@
       },
       "website": {
         "type": "string",
-        "format": "uri"
+        "format": "uri",
+        "pattern": "^https?://"
       },
       "better_lgu_url": {
         "anyOf": [
           {
             "type": "string",
-            "format": "uri"
+            "format": "uri",
+            "pattern": "^https?://"
           },
           {
             "type": "null"
@@ -38,11 +40,12 @@
       },
       "source_url": {
         "type": "string",
-        "format": "uri"
+        "format": "uri",
+        "pattern": "^https?://"
       },
       "last_checked": {
         "type": "string",
-        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        "format": "date"
       }
     },
     "required": ["id", "name", "type", "source_url", "last_checked"],

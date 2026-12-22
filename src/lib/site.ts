@@ -2,12 +2,13 @@ export const SITE_URL = "https://betterbulacan.vercel.app";
 export const REPO_URL = "https://github.com/EJDonato/betterbulacan";
 export const CONTRIBUTE_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 export const DISCORD_URL = "https://discord.gg/Wm3cD96hWR";
+export const BETTERGOV_URL = "https://bettergov.ph";
 export const REPORT_ERROR_URL = `${REPO_URL}/issues/new?template=data-error.yml`;
 
 export const NAV = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Provincial Services" },
-  { href: "/lgu", label: "Municipalities & Cities" },
+  { href: "/lgus", label: "Municipalities & Cities" },
   { href: "/transparency", label: "Transparency" },
   { href: "/about", label: "About" },
 ];

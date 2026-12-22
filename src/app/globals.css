@@ -57,6 +57,15 @@
   --radius-4xl: 0;
 }
 
+@theme {
+  --animate-marquee: marquee 18s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
 :root {
   --paper: #ffffff;
   --paper-2: #f4f7fc;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Figtree, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
+import { BetaStrip } from "@/components/beta-strip";
 import { SiteHeader } from "@/components/site-header";
 import { SITE_URL } from "@/lib/site";
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <BetaStrip />
         <SiteHeader />
         <div id="content" className="flex-1">
           {children}

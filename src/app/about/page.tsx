@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/page-masthead";
+import { ReportErrorLink } from "@/components/report-error-link";
 import { SourceLastChecked } from "@/components/source-last-checked";
 import { CONTRIBUTE_URL, DISCORD_URL, REPO_URL, TEXT_LINK_CLASS } from "@/lib/site";
 
@@ -48,6 +49,17 @@ export default function Page() {
         </section>
 
         <section>
+          <h2 className="text-ink text-2xl font-semibold">Team and contributors</h2>
+          <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
+            Better Bulacan is made by volunteers. See everyone who has helped on the{" "}
+            <Link href={`${REPO_URL}/graphs/contributors`} className={TEXT_LINK_CLASS}>
+              GitHub contributors page
+            </Link>
+            .
+          </p>
+        </section>
+
+        <section>
           <h2 className="text-ink text-2xl font-semibold">Disclaimer</h2>
           <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
             This is a community project, not an official government website. We are independent of
@@ -73,6 +85,14 @@ export default function Page() {
             </Link>
             .
           </p>
+        </section>
+
+        <section>
+          <h2 className="text-ink text-2xl font-semibold">Found a mistake?</h2>
+          <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
+            Tell us and a volunteer will check it against the official source.
+          </p>
+          <ReportErrorLink className={TEXT_LINK_CLASS} />
         </section>
       </div>
     </main>
