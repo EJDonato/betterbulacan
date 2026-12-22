@@ -7,7 +7,7 @@ export const REPORT_ERROR_URL = `${REPO_URL}/issues/new?template=data-error.yml`
 export const NAV = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Provincial Services" },
-  { href: "/lgu", label: "Municipalities & Cities" },
+  { href: "/lgus", label: "Municipalities & Cities" },
   { href: "/transparency", label: "Transparency" },
   { href: "/about", label: "About" },
 ];
