@@ -37,7 +37,7 @@ export default function Home() {
       <section className="from-navy-2 to-navy-ink flex min-h-[calc(100svh-6rem)] items-center bg-linear-to-br text-white">
         <div className="mx-auto w-full max-w-[1040px] px-[18px] py-12 md:px-6 lg:px-8">
           <p className="text-sm font-bold tracking-[0.12em] uppercase md:text-base">
-            Official sources, plain language
+            Built by Bulakeños, for Bulakeños
           </p>
           <h1 className="font-heading mt-5 text-[clamp(2.25rem,6vw,4rem)] leading-[1.05] font-bold tracking-tight break-words">
             Find Bulacan government information in one place.
