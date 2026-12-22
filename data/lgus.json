@@ -1,13 +1,251 @@
 [
   {
-    "id": "example-city",
-    "name": "Example City (not real data)",
-    "type": "city",
-    "website": "https://example.com",
+    "id": "angat",
+    "name": "Angat",
+    "type": "municipality",
     "better_lgu_url": null,
-    "contact": "Phone, email or address as written on the official site",
+    "contact": "Tel. No.: +63(44)769-1208 local 101 (Mayor's Office); 671-0873 (MPDC)",
     "notes": "",
-    "source_url": "https://example.com/contact",
-    "last_checked": "2026-12-21"
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/angat/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "balagtas",
+    "name": "Balagtas",
+    "type": "municipality",
+    "website": "https://balagtas.gov.ph/",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 693-7950 (Mayor's Office); 693-2242 & 46 (Trunkline); local 105 / 693-9001 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/balagtas/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "city-of-baliwag",
+    "name": "City of Baliwag",
+    "type": "city",
+    "website": "https://www.baliwag.gov.ph/",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 766-6394; 761-1534 (CPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/baliwag-city/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "bocaue",
+    "name": "Bocaue",
+    "type": "municipality",
+    "better_lgu_url": null,
+    "contact": "Tel: +63(44) 692-3038 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/bocaue/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "bulakan",
+    "name": "Bulakan",
+    "type": "municipality",
+    "better_lgu_url": "https://betterbulakan.org/",
+    "contact": "Tel. No.: +63(44) 760-0374 (Mayor's Office); 668-0029; 760-0374 local 113; 792-0767 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/bulakan/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "bustos",
+    "name": "Bustos",
+    "type": "municipality",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 617-1234 (Mayor's Office); 617-1035 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/bustos/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "calumpit",
+    "name": "Calumpit",
+    "type": "municipality",
+    "website": "https://calumpit.gov.ph/",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 913-1119; 675-1892 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/calumpit/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "dona-remedios-trinidad",
+    "name": "Doña Remedios Trinidad",
+    "type": "municipality",
+    "better_lgu_url": null,
+    "contact": "",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/dona-remedios-trinidad/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "guiguinto",
+    "name": "Guiguinto",
+    "type": "municipality",
+    "website": "https://www.guiguinto.gov.ph/",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 794-0202 local 232 (Mayor's Office); 794-0202 local 221; 794-1164 local 220 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/guiguinto/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "hagonoy",
+    "name": "Hagonoy",
+    "type": "municipality",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 794-4445 local 1030 (Mayor's Office); 794-4445 local 1012; 793-0049 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/hagonoy/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "city-of-malolos",
+    "name": "City of Malolos",
+    "type": "city",
+    "website": "https://maloloscity.gov.ph/",
+    "better_lgu_url": "https://bettermalolos.org/",
+    "contact": "Tel. No.: +63(44) 796-2793; 663-7950 (Mayor's Office); 791-6608 (CPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/city-of-malolos/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "marilao",
+    "name": "Marilao",
+    "type": "municipality",
+    "website": "https://marilao.gov.ph/",
+    "better_lgu_url": null,
+    "contact": "Mobile No.: +63(44) 919-1010 (Mayor's Office); 896-2931 local 1104 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/marilao/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "city-of-meycauayan",
+    "name": "City of Meycauayan",
+    "type": "city",
+    "better_lgu_url": "https://bettermeycauayan.org/",
+    "contact": "Tel. No.: +63(44) 919-8020 loc. 1002 (Mayor's Office); +63(44) 919-8020 loc. 304 (CPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/meycauayan-city/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "norzagaray",
+    "name": "Norzagaray",
+    "type": "municipality",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 694-1715 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/norzagaray/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "obando",
+    "name": "Obando",
+    "type": "municipality",
+    "better_lgu_url": "https://betterobando.vercel.app/",
+    "contact": "Tel. No.: +63(02) 352-1992 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/obando/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "pandi",
+    "name": "Pandi",
+    "type": "municipality",
+    "website": "https://pandi.bulacan.gov.ph/",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 914-0066 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/pandi/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "paombong",
+    "name": "Paombong",
+    "type": "municipality",
+    "better_lgu_url": "https://betterpaombong.org/",
+    "contact": "Tel. No.: +63(44) 760-5044 (Mayor's Office); 760-4596; 760-7783 local 123 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/paombong/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "plaridel",
+    "name": "Plaridel",
+    "type": "municipality",
+    "better_lgu_url": "https://betterplaridel-two.vercel.app/",
+    "contact": "Tel. No.: +63(44) 794-0119 local 1001/1002 (Mayor's Office); 794-0119 local 1026; 670-2673 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/plaridel/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "pulilan",
+    "name": "Pulilan",
+    "type": "municipality",
+    "website": "https://pulilan.gov.ph/",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 795-0128 (Mayor's Office); 769-0861; 676-0276 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/pulilan/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "san-ildefonso",
+    "name": "San Ildefonso",
+    "type": "municipality",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 326-2877 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/san-ildefonso/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "city-of-san-jose-del-monte",
+    "name": "City of San Jose del Monte",
+    "type": "city",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 815-2136; 815-6469 (Mayor's Office); 815-2115 (CPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/san-jose-del-monte-city/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "san-miguel",
+    "name": "San Miguel",
+    "type": "municipality",
+    "better_lgu_url": "https://bettersanmiguelbulacan.vercel.app/",
+    "contact": "Telefax: +63(44) 764-2125 (Mayor's Office); 764-0154 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/san-miguel/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "san-rafael",
+    "name": "San Rafael",
+    "type": "municipality",
+    "website": "https://sanrafael.gov.ph/",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 764-5457 local 130 (Mayor's Office); 764-4032 local 135; 761-5555 local 135 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/san-rafael/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "santa-maria",
+    "name": "Santa Maria",
+    "type": "municipality",
+    "better_lgu_url": null,
+    "contact": "Tel. No.: +63(44) 641-1601(Mayor's Office); 641-4933 (MPDC)",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/cities-and-municipalities/santa-maria/",
+    "last_checked": "2026-12-22"
   }
 ]

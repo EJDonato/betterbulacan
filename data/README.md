@@ -8,7 +8,7 @@ The site's information lives here as plain JSON files, so pages still work when 
 - Include the **source link** and the **date you checked it** (`YYYY-MM-DD`).
 - Unknown or missing? Leave the field out or use `""` (text), `[]` (list) or `null` (link). Never invent a value.
 - Each `id` is unique in its file: lowercase words joined by dashes, like `city-of-malolos`.
-- The entries in these files are **examples, not real data**. Replace them with real ones.
+- `services.json` still holds an **example, not real data**. Replace it with real entries. `documents.json` is empty until the first real document is added.
 
 ## Checking your data
 
