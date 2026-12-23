@@ -7,6 +7,7 @@ Guides and decisions for people working on Better Bulacan. Start with the [READM
 | [Project structure](project-structure.md) | Where files go and how we name things                                   |
 | [Decisions (ADRs)](adr/README.md)         | Choices we made on purpose, and why, so nobody "fixes" them by accident |
 | [Data format](../data/README.md)          | The fields in each data file and the rules for filling them in          |
+| [Brand and design](brand/README.md)       | How we use the BetterGov.ph design system: colours, type, components    |
 
 ## Adding a doc
 
