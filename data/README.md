@@ -12,7 +12,7 @@ The site's information lives here as plain JSON files, so pages still work when 
 
 ## Checking your data
 
-Run `npm run validate:data` before opening a PR. It checks every file against the schemas in `data/schema/`: required fields, date format (`YYYY-MM-DD`), valid links, unique ids, and that each document's `lgu` exists in `lgus.json`. GitHub runs the same check on every PR that touches `data/`.
+Run `npm run validate:data` before opening a PR. It checks every file against the schemas in `data/schema/`: required fields, date format (`YYYY-MM-DD`), valid links, unique ids, and that each document's `lgu` exists in `lgus.json`. It also runs as part of `npm run check`, and GitHub runs it on every PR that touches `data/`.
 
 ## Missing a field?
 
