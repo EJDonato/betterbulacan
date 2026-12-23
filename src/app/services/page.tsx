@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
-import { FilterableList, type ListItem } from "@/components/filterable-list";
-import { PageMasthead } from "@/components/page-masthead";
-import { services } from "@/lib/data";
+import type { Metadata } from 'next';
+import { FilterableList, type ListItem } from '@/components/filterable-list';
+import { PageMasthead } from '@/components/page-masthead';
+import { services } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: "Provincial Services",
+  title: 'Provincial Services',
   description:
     "Provincial services from the Bulacan Citizen's Charter, including requirements, fees, and processing time.",
 };
@@ -18,11 +18,11 @@ const items: ListItem[] = services.map((s) => ({
     s.fees && `Fees: ${s.fees}`,
     s.processing_time && `Processing time: ${s.processing_time}`,
   ].filter((l): l is string => !!l),
-  searchText: [...(s.requirements ?? []), ...(s.steps ?? [])].join(" "),
-  filters: { Category: s.category ?? "" },
+  searchText: [...(s.requirements ?? []), ...(s.steps ?? [])].join(' '),
+  filters: { Category: s.category ?? '' },
 }));
 
-export default function Page() {
+export default function ServicesPage() {
   return (
     <main>
       <PageMasthead
@@ -32,7 +32,7 @@ export default function Page() {
       <div className="mx-auto max-w-[1040px] px-[18px] py-10 md:px-6 md:py-12 lg:px-8">
         <FilterableList
           items={items}
-          filterNames={["Category"]}
+          filterNames={['Category']}
           emptyText="No services match your search. Try a different word or clear the category."
         />
       </div>

@@ -1,11 +1,11 @@
-import documentsJson from "../../data/documents.json";
-import lgusJson from "../../data/lgus.json";
-import servicesJson from "../../data/services.json";
+import documentsJson from '../../data/documents.json';
+import lgusJson from '../../data/lgus.json';
+import servicesJson from '../../data/services.json';
 
 export type Lgu = {
   id: string;
   name: string;
-  type: "city" | "municipality";
+  type: 'city' | 'municipality';
   website?: string;
   better_lgu_url?: string | null;
   contact?: string;
@@ -49,12 +49,19 @@ export const documents = documentsJson as Document[];
 
 // "province" marks documents of the Provincial Government, which isn't in lgus.json.
 export const lguName = (id: string) =>
-  id === "province"
-    ? "Provincial Government of Bulacan"
+  id === 'province'
+    ? 'Provincial Government of Bulacan'
     : (lgus.find((l) => l.id === id)?.name ?? id);
-export const typeLabel = (t: Lgu["type"]) => (t === "city" ? "City" : "Municipality");
+export const typeLabel = (t: Lgu['type']) =>
+  t === 'city' ? 'City' : 'Municipality';
 
-export type Update = { href: string; title: string; detail: string; label: string; date: string };
+export type Update = {
+  href: string;
+  title: string;
+  detail: string;
+  label: string;
+  date: string;
+};
 
 // The newest entries across all data files. Entries from the same day keep this order.
 export const latestUpdates = (count: number): Update[] =>
@@ -62,22 +69,22 @@ export const latestUpdates = (count: number): Update[] =>
     ...documents.map((d) => ({
       href: d.url,
       title: d.title,
-      detail: [lguName(d.lgu), d.year].filter(Boolean).join(", "),
-      label: "Added",
+      detail: [lguName(d.lgu), d.year].filter(Boolean).join(', '),
+      label: 'Added',
       date: d.date_added,
     })),
     ...services.map((s) => ({
       href: `/services/${s.id}`,
       title: s.name,
-      detail: "Provincial service",
-      label: "Checked",
+      detail: 'Provincial service',
+      label: 'Checked',
       date: s.last_checked,
     })),
     ...lgus.map((l) => ({
       href: `/lgus/${l.id}`,
       title: l.name,
       detail: typeLabel(l.type),
-      label: "Checked",
+      label: 'Checked',
       date: l.last_checked,
     })),
   ]

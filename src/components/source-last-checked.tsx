@@ -1,5 +1,5 @@
-import { formatDate } from "@/lib/format-date";
-import { TEXT_LINK_CLASS } from "@/lib/site";
+import { formatDate } from '@/lib/format-date';
+import { TEXT_LINK_CLASS } from '@/lib/site';
 
 type SourceLastCheckedProps = {
   sourceName: string;
@@ -7,11 +7,15 @@ type SourceLastCheckedProps = {
   lastChecked: string;
 };
 
-export function SourceLastChecked({ sourceName, sourceUrl, lastChecked }: SourceLastCheckedProps) {
+export function SourceLastChecked({
+  sourceName,
+  sourceUrl,
+  lastChecked,
+}: SourceLastCheckedProps) {
   return (
     <p className="text-ink-2 flex flex-wrap items-center gap-x-3 text-sm leading-relaxed break-words">
       <span>
-        Source:{" "}
+        Source:{' '}
         <a href={sourceUrl} className={TEXT_LINK_CLASS} rel="noreferrer">
           {sourceName}
         </a>

@@ -1,12 +1,12 @@
 // Checks data/*.json against data/schema/*.schema.json, plus unique ids and that every document's lgu exists.
-import { readFileSync } from "node:fs";
-import Ajv from "ajv";
-import addFormats from "ajv-formats";
+import { readFileSync } from 'node:fs';
+import Ajv from 'ajv';
+import addFormats from 'ajv-formats';
 
 const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
-const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-const files = ["lgus", "services", "documents"];
+const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const files = ['lgus', 'services', 'documents'];
 const data = {};
 const errors = [];
 
@@ -15,7 +15,9 @@ for (const name of files) {
   const validate = ajv.compile(read(`data/schema/${name}.schema.json`));
   if (!validate(data[name])) {
     for (const e of validate.errors)
-      errors.push(`${name}.json${e.instancePath} ${e.message} ${JSON.stringify(e.params)}`);
+      errors.push(
+        `${name}.json${e.instancePath} ${e.message} ${JSON.stringify(e.params)}`,
+      );
   }
   const seen = new Set();
   for (const { id } of data[name]) {
@@ -25,16 +27,18 @@ for (const name of files) {
 }
 
 // "province" is reserved for documents of the Provincial Government, so no LGU can use it as an id.
-const PROVINCE = "province";
+const PROVINCE = 'province';
 const lguIds = new Set(data.lgus.map((l) => l.id));
-if (lguIds.has(PROVINCE)) errors.push(`lgus.json: "${PROVINCE}" is a reserved id`);
+if (lguIds.has(PROVINCE))
+  errors.push(`lgus.json: "${PROVINCE}" is a reserved id`);
 lguIds.add(PROVINCE);
 for (const d of data.documents) {
-  if (!lguIds.has(d.lgu)) errors.push(`documents.json: "${d.id}" has unknown lgu "${d.lgu}"`);
+  if (!lguIds.has(d.lgu))
+    errors.push(`documents.json: "${d.id}" has unknown lgu "${d.lgu}"`);
 }
 
 if (errors.length) {
-  console.error(errors.join("\n"));
+  console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log("Data OK");
+console.log('Data OK');

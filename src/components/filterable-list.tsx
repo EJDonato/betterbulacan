@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useId, useSyncExternalStore } from "react";
-import { TEXT_LINK_CLASS } from "@/lib/site";
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useId, useSyncExternalStore } from 'react';
+import { TEXT_LINK_CLASS } from '@/lib/site';
 
 export type ListItem = {
   id: string;
@@ -20,7 +20,7 @@ export type ListItem = {
 };
 
 const field =
-  "border-ink-2 bg-background text-ink focus-visible:outline-navy min-h-11 w-full border px-3 text-base focus-visible:outline-2";
+  'border-ink-2 bg-background text-ink focus-visible:outline-navy min-h-11 w-full border px-3 text-base focus-visible:outline-2';
 
 // The URL is the only place the search and filters are kept, e.g. /services?q=permit&category=Health.
 // Reading it as a store keeps typing in step with the URL and leaves the full list in the static HTML.
@@ -29,10 +29,10 @@ const notify = () => listeners.forEach((l) => l());
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  window.addEventListener("popstate", listener);
+  window.addEventListener('popstate', listener);
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("popstate", listener);
+    window.removeEventListener('popstate', listener);
   };
 }
 
@@ -41,7 +41,11 @@ function setParam(key: string, value: string) {
   if (value) params.set(key, value);
   else params.delete(key);
   const query = params.toString();
-  window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
+  window.history.replaceState(
+    null,
+    '',
+    query ? `?${query}` : window.location.pathname,
+  );
   notify();
 }
 
@@ -65,10 +69,10 @@ export function FilterableList({
   const search = useSyncExternalStore(
     subscribe,
     () => window.location.search,
-    () => "",
+    () => '',
   );
   const params = new URLSearchParams(search);
-  const query = params.get("q") ?? "";
+  const query = params.get('q') ?? '';
 
   const options = (name: string) =>
     [...new Set(items.map((i) => i.filters[name]).filter(Boolean))].sort();
@@ -76,15 +80,19 @@ export function FilterableList({
   // A value that isn't an option, such as an old or mistyped link, counts as "All".
   const picked = Object.fromEntries(
     filterNames.map((n) => {
-      const value = params.get(n.toLowerCase()) ?? "";
-      return [n, options(n).includes(value) ? value : ""];
+      const value = params.get(n.toLowerCase()) ?? '';
+      return [n, options(n).includes(value) ? value : ''];
     }),
   );
 
   const q = query.trim().toLowerCase();
   const shown = items.filter(
     (i) =>
-      (!q || [i.title, ...i.lines, i.searchText ?? ""].join(" ").toLowerCase().includes(q)) &&
+      (!q ||
+        [i.title, ...i.lines, i.searchText ?? '']
+          .join(' ')
+          .toLowerCase()
+          .includes(q)) &&
       filterNames.every((n) => !picked[n] || i.filters[n] === picked[n]),
   );
 
@@ -95,20 +103,29 @@ export function FilterableList({
       </Suspense>
       <div className="flex flex-wrap gap-4">
         <div className="min-w-0 flex-[2_1_100%] md:flex-[2_1_16rem]">
-          <label htmlFor={`${uid}-q`} className="text-ink text-sm font-semibold">
+          <label
+            htmlFor={`${uid}-q`}
+            className="text-ink text-sm font-semibold"
+          >
             Search
           </label>
           <input
             id={`${uid}-q`}
             type="search"
             value={query}
-            onChange={(e) => setParam("q", e.target.value)}
+            onChange={(e) => setParam('q', e.target.value)}
             className={field}
           />
         </div>
         {filterNames.map((name) => (
-          <div key={name} className="min-w-0 flex-[1_1_100%] md:flex-[1_1_10rem]">
-            <label htmlFor={`${uid}-${name}`} className="text-ink text-sm font-semibold">
+          <div
+            key={name}
+            className="min-w-0 flex-[1_1_100%] md:flex-[1_1_10rem]"
+          >
+            <label
+              htmlFor={`${uid}-${name}`}
+              className="text-ink text-sm font-semibold"
+            >
               {name}
             </label>
             <select
@@ -155,12 +172,18 @@ export function FilterableList({
               {i.footer ? (
                 <p className="text-ink-2 mt-3 flex flex-wrap items-center gap-x-3 text-sm break-words">
                   <span>
-                    Source:{" "}
-                    <a href={i.footer.url} className={TEXT_LINK_CLASS} rel="noreferrer">
+                    Source:{' '}
+                    <a
+                      href={i.footer.url}
+                      className={TEXT_LINK_CLASS}
+                      rel="noreferrer"
+                    >
                       {i.footer.label}
                     </a>
                   </span>
-                  <span className="sm:before:mr-3 sm:before:content-['·']">{i.footer.note}</span>
+                  <span className="sm:before:mr-3 sm:before:content-['·']">
+                    {i.footer.note}
+                  </span>
                 </p>
               ) : null}
             </li>
