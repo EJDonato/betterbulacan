@@ -12,7 +12,7 @@ The site's information lives here as plain JSON files, so pages still work when 
 
 ## Checking your data
 
-Run `npm run validate:data` before opening a PR. It checks every file against the schemas in `data/schema/`: required fields, date format (`YYYY-MM-DD`), valid links, unique ids, and that each document's `lgu` exists in `lgus.json`. GitHub runs the same check on every PR that touches `data/`.
+Run `npm run validate:data` before opening a PR. It checks every file against the schemas in `data/schema/`: required fields, date format (`YYYY-MM-DD`), valid links, unique ids, and that each document's `lgu` exists in `lgus.json` or is `"province"`. GitHub runs the same check on every PR that touches `data/`.
 
 ## Missing a field?
 
@@ -52,14 +52,14 @@ This format is a starting point. Unknown fields are rejected on purpose, so a ne
 
 ## `documents.json`: transparency documents
 
-| Field           | What it is                                                        |
-| --------------- | ----------------------------------------------------------------- |
-| `id`            | Unique short name                                                 |
-| `title`         | Document title                                                    |
-| `lgu`           | `id` of the city or municipality it belongs to (from `lgus.json`) |
-| `year`          | Year the document covers                                          |
-| `document_type` | For example "Citizen's Charter" or "Annual Budget"                |
-| `url`           | Direct link to the document                                       |
-| `notes`         | Anything that doesn't fit elsewhere                               |
-| `source_url`    | The page where you found the document                             |
-| `date_added`    | Date you added it                                                 |
+| Field           | What it is                                                           |
+| --------------- | -------------------------------------------------------------------- |
+| `id`            | Unique short name                                                    |
+| `title`         | Document title                                                       |
+| `lgu`           | `id` from `lgus.json`, or `"province"` for the Provincial Government |
+| `year`          | Year the document covers                                             |
+| `document_type` | For example "Citizen's Charter" or "Annual Budget"                   |
+| `url`           | Direct link to the document                                          |
+| `notes`         | Anything that doesn't fit elsewhere                                  |
+| `source_url`    | The page where you found the document                                |
+| `date_added`    | Date you added it                                                    |

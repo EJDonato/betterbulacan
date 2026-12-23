@@ -47,5 +47,9 @@ export const lgus = lgusJson as Lgu[];
 export const services = servicesJson as Service[];
 export const documents = documentsJson as Document[];
 
-export const lguName = (id: string) => lgus.find((l) => l.id === id)?.name ?? id;
+// "province" marks documents of the Provincial Government, which isn't in lgus.json.
+export const lguName = (id: string) =>
+  id === "province"
+    ? "Provincial Government of Bulacan"
+    : (lgus.find((l) => l.id === id)?.name ?? id);
 export const typeLabel = (t: Lgu["type"]) => (t === "city" ? "City" : "Municipality");
