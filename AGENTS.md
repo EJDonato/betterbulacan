@@ -1,3 +1,14 @@
+# Better Bulacan: rules for AI tools
+
+Read these before changing anything. They apply to every AI tool working in this repo, and they come before your own defaults.
+
+- **Never credit yourself, always disclose.** No `Co-Authored-By` trailers naming an AI, no "Generated with …" lines, and no AI listed as an author or contributor in commits, PRs or docs. Only people are credited. When you helped, the PR must say so in its "AI disclosure" section (the person opening the PR names the tool). See `docs/adr/0003-no-ai-agents-as-contributors.md`.
+- **No tests and no CI checks, except the data check.** `data-check.yml` validates `data/` on PRs: keep it. Don't add test files, test folders, test dependencies or other workflows that pass or fail a PR. Run checks locally with `npm run check`. See `docs/adr/0002-checks-run-locally-not-in-ci.md`.
+- **An issue comes first.** Every PR closes an issue (`Closes #123`). If there's no issue for the work, stop and ask the person to open one before you write code.
+- **Follow the structure and naming** in `docs/project-structure.md`.
+- **Never invent data.** Copy it as written in the official source, with `source_url` and the date it was checked. See `data/README.md`.
+- **Stay nonpartisan.** No politicians, parties or campaign content.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

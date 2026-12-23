@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Better Bulacan brand board (draft)</title>
+    <!-- Visual summary of docs/brand/README.md. Colours, type and components follow the
+         BetterGov.ph design system: https://bettergov.ph/design/overview -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0c1b33;
+        --ink-2: #2b3a55;
+        --ink-3: #252629;
+        --ink-4: #8a95aa;
+        --paper: #ffffff;
+        --paper-2: #f4f7fc;
+        --paper-3: #e6ecf5;
+        --rule: #dbe3ef;
+        --rule-strong: #9fb2cc;
+        --navy: #0b4fd9;
+        --navy-2: #0a44bd;
+        --navy-ink: #08286e;
+        --navy-tint: #e8efff;
+        --red: #c8102e;
+        --sage: #4a6b5a;
+        --gold: #b8893a;
+        --canvas: #111318;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--canvas);
+        font-family: Inter, system-ui, sans-serif;
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+      }
+      .board {
+        width: 1600px;
+        height: 1000px;
+        padding: 36px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .p {
+        position: relative;
+        overflow: hidden;
+        padding: 26px 28px;
+        background: var(--paper);
+      }
+      .tint {
+        background: var(--paper-2);
+      }
+      .band {
+        background: var(--navy-2);
+        color: var(--paper);
+      }
+      .label {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .foot {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        color: var(--ink-4);
+        font-size: 9.5px;
+      }
+      .band .foot {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .fig {
+        font-family: Figtree, sans-serif;
+        letter-spacing: -0.015em;
+      }
+      .eyebrow {
+        color: var(--navy);
+      }
+      /* ArrowLink: navy, underline rule, medium weight, trailing arrow */
+      .arrow {
+        align-self: flex-start;
+        display: inline-flex;
+        gap: 8px;
+        color: var(--navy);
+        font-weight: 500;
+        font-size: 14px;
+        text-decoration: none;
+        border-bottom: 1px solid var(--navy);
+        padding-bottom: 2px;
+      }
+      .arrow::after {
+        content: "→";
+      }
+
+      /* 1 cover */
+      .cover {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .cover .word {
+        font-family: Figtree;
+        font-weight: 700;
+        font-size: 64px;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        margin: 14px 0 18px;
+      }
+      .cover hr {
+        border: 0;
+        border-top: 1px solid var(--rule);
+        margin: 0 0 14px;
+      }
+
+      /* 2 hero */
+      .hero .mini {
+        font-family: Figtree;
+        font-weight: 700;
+        font-size: 14px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      }
+      .hero h2 {
+        font-family: Figtree;
+        font-weight: 700;
+        font-size: 34px;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 22px 0 8px;
+      }
+      .hero p {
+        margin: 0 0 16px;
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      /* BigSearch, onDark: white border, Figtree italic example query, navy-ink button */
+      .bigsearch {
+        display: flex;
+        align-items: stretch;
+        border: 1.5px solid var(--paper);
+        background: var(--paper);
+      }
+      .bigsearch .q {
+        flex: 1;
+        padding: 14px 18px;
+        font-family: Figtree;
+        font-style: italic;
+        font-size: 20px;
+        color: var(--ink-4);
+      }
+      .bigsearch .go {
+        display: flex;
+        align-items: center;
+        padding: 0 28px;
+        background: var(--navy-ink);
+        color: var(--paper);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+      }
+
+      /* 3 essence */
+      .essence {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .essence .line {
+        font-family: Figtree;
+        font-weight: 700;
+        font-size: 46px;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+      }
+      .essence .line span {
+        color: var(--navy);
+      }
+      .essence p {
+        margin: 16px 0 0;
+        font-size: 15px;
+        color: var(--ink-2);
+        max-width: 34ch;
+      }
+
+      /* 4 colour */
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px 8px;
+      }
+      .sw div {
+        height: 40px;
+        border: 1px solid transparent;
+      }
+      .sw .label {
+        font-size: 8.5px;
+        letter-spacing: 0.06em;
+        margin-top: 5px;
+        line-height: 1.45;
+      }
+      .sw .label span {
+        color: var(--ink-4);
+      }
+      .prop {
+        display: flex;
+        height: 8px;
+        margin-top: 12px;
+        border: 1px solid var(--rule);
+      }
+
+      /* 5 type */
+      .type {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 26px;
+        align-items: center;
+      }
+      .type .aa {
+        font-family: Figtree;
+        font-weight: 700;
+        font-size: 150px;
+        line-height: 0.78;
+        letter-spacing: -0.04em;
+      }
+      .type .row {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .type .row:last-child {
+        border: 0;
+      }
+      .type .row .label {
+        color: var(--ink-4);
+        font-size: 9px;
+        margin-top: 3px;
+      }
+
+      /* 6 cards */
+      /* Card: bordered, square, p-6 */
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .card {
+        padding: 20px;
+        border: 1px solid var(--rule);
+        background: var(--paper);
+        min-height: 132px;
+      }
+      .card:first-child {
+        border-color: var(--ink);
+      }
+      .card h4 {
+        font-family: Figtree;
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+        margin: 8px 0 6px;
+      }
+      .card p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-2);
+        line-height: 1.4;
+      }
+      .sechead {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 12px;
+      }
+      /* SectionHeader: Figtree 24 semibold, Inter 13 meta */
+      .sechead b {
+        font-family: Figtree;
+        font-weight: 600;
+        font-size: 24px;
+        letter-spacing: -0.01em;
+      }
+      .sechead .meta {
+        color: var(--ink-3);
+        font-size: 13px;
+      }
+
+      /* 7 process */
+      .proc h3 {
+        font-family: Figtree;
+        font-weight: 700;
+        font-size: 24px;
+        letter-spacing: -0.02em;
+        margin: 0 0 12px;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+      .facts div {
+        padding: 9px 0;
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+      .facts .label {
+        color: var(--ink-3);
+        font-size: 9px;
+        display: block;
+        margin-bottom: 3px;
+        font-weight: 500;
+      }
+      .steps {
+        list-style: none;
+        margin: 12px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      .steps li {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        font-size: 13.5px;
+        color: var(--ink-2);
+      }
+      .steps li .label {
+        color: var(--navy);
+        padding-top: 2px;
+      }
+
+      /* 8 contact */
+      .contact .name {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .contact .name b {
+        font-family: Figtree;
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.015em;
+      }
+      .contact dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 104px 1fr;
+      }
+      .contact dt,
+      .contact dd {
+        margin: 0;
+        padding: 8px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .contact dt {
+        color: var(--ink-3);
+        font-size: 9.5px;
+        padding-top: 10px;
+      }
+      .contact dd {
+        font-size: 13.5px;
+      }
+      .contact dd a {
+        color: var(--navy);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* flags & buttons */
+      .flags,
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      /* Flag variants: default · outline · navy · red */
+      .flag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border: 1px solid var(--rule-strong);
+        background: var(--paper-2);
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .flag.outline {
+        background: transparent;
+      }
+      .flag.navy {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: var(--paper);
+      }
+      .flag.red {
+        background: var(--red);
+        border-color: var(--red);
+        color: var(--paper);
+      }
+      /* Button: md = 44px, solid · ghost, both navy-bordered */
+      .btn {
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 20px;
+        font-size: 14px;
+        font-weight: 500;
+        border: 1px solid var(--navy);
+      }
+      .btn.solid {
+        background: var(--navy);
+        color: var(--paper);
+      }
+      .btn.ghost {
+        color: var(--navy);
+      }
+      .sys {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .source {
+        color: var(--ink-3);
+        font-size: 10px;
+        padding-top: 12px;
+        border-top: 1px solid var(--rule);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="board">
+      <!-- 1 Name -->
+      <section class="p cover">
+        <span class="label eyebrow">Brand &amp; design · Draft</span>
+        <div class="word">Better<br />Bulacan</div>
+        <hr />
+        <span class="label" style="color: var(--ink-3)"
+          >Built on the BetterGov.ph design system</span
+        >
+        <div class="foot label"><span>Name · Figtree Bold · Ink</span><span>01</span></div>
+      </section>
+
+      <!-- 2 Hero masthead -->
+      <section class="p band hero">
+        <div class="mini">Better Bulacan</div>
+        <h2>Bulacan services,<br />in one place</h2>
+        <p>Requirements, fees and steps, with the source for each.</p>
+        <div class="bigsearch">
+          <span class="q">Try: medical assistance</span><span class="go">Search</span>
+        </div>
+        <div class="foot label">
+          <span>Hero masthead · navy-2 band · big search</span><span>02</span>
+        </div>
+      </section>
+
+      <!-- 3 Essence -->
+      <section class="p tint essence">
+        <div class="line">Every service,<br /><span>sourced and checked.</span></div>
+        <p>
+          Each entry links to its official source and shows the day a volunteer last checked it.
+        </p>
+        <div class="foot label"><span>Essence</span><span>03</span></div>
+      </section>
+
+      <!-- 4 Colour -->
+      <section class="p">
+        <div class="swatches">
+          <div class="sw">
+            <div style="background: var(--ink)"></div>
+            <div class="label">ed-ink<br /><span>#0C1B33</span></div>
+          </div>
+          <div class="sw">
+            <div style="background: var(--ink-2)"></div>
+            <div class="label">ed-ink-2<br /><span>#2B3A55</span></div>
+          </div>
+          <div class="sw">
+            <div style="background: var(--paper); border-color: var(--rule)"></div>
+            <div class="label">ed-paper<br /><span>#FFFFFF</span></div>
+          </div>
+          <div class="sw">
+            <div style="background: var(--paper-2)"></div>
+            <div class="label">ed-paper-2<br /><span>#F4F7FC</span></div>
+          </div>
+          <div class="sw">
+            <div style="background: var(--rule)"></div>
+            <div class="label">ed-rule<br /><span>#DBE3EF</span></div>
+          </div>
+          <div class="sw">
+            <div style="background: var(--navy)"></div>
+            <div class="label">ed-navy<br /><span>#0B4FD9 · click</span></div>
+          </div>
+          <div class="sw">
+            <div style="background: var(--navy-2)"></div>
+            <div class="label">ed-navy-2<br /><span>#0A44BD · band</span></div>
+          </div>
+          <div class="sw">
+            <div style="background: var(--red)"></div>
+            <div class="label">ed-red<br /><span>#C8102E · urgent</span></div>
+          </div>
+          <div class="sw">
+            <div style="background: var(--sage)"></div>
+            <div class="label">ed-sage<br /><span>#4A6B5A · rare</span></div>
+          </div>
+          <div class="sw">
+            <div style="background: var(--gold)"></div>
+            <div class="label">ed-gold<br /><span>#B8893A · rare</span></div>
+          </div>
+        </div>
+        <div class="prop">
+          <span style="flex: 62; background: var(--paper)"></span
+          ><span style="flex: 14; background: var(--paper-2)"></span
+          ><span style="flex: 13; background: var(--ink)"></span
+          ><span style="flex: 6; background: var(--navy-2)"></span
+          ><span style="flex: 3; background: var(--navy)"></span
+          ><span style="flex: 1; background: var(--sage)"></span
+          ><span style="flex: 1; background: var(--red)"></span>
+        </div>
+        <div class="foot label">
+          <span>Colour · mostly paper · one working blue</span><span>04</span>
+        </div>
+      </section>
+
+      <!-- 5 Type -->
+      <section class="p type">
+        <div class="aa">Aa</div>
+        <div>
+          <div class="row">
+            <div class="fig" style="font-weight: 700; font-size: 26px">Provincial Services</div>
+            <div class="label">Figtree · titles &amp; headings</div>
+          </div>
+          <div class="row">
+            <div style="font-size: 17px; color: var(--ink-2)">Short sentences. Answer first.</div>
+            <div class="label">Inter · what people read and use</div>
+          </div>
+          <div class="row">
+            <div class="label" style="color: var(--ink); font-size: 11px; margin: 0">
+              Section · Municipalities
+            </div>
+            <div class="label">JetBrains Mono · labels only</div>
+          </div>
+        </div>
+        <div class="foot label"><span>Typography</span><span>05</span></div>
+      </section>
+
+      <!-- 6 Section header + cards -->
+      <section class="p">
+        <div class="sechead">
+          <b>Most requested</b><span class="meta">Source: Citizen's Charter</span>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <span class="label eyebrow">Provincial service</span>
+            <h4>Medical assistance</h4>
+            <p>What to bring, the fee and how long it takes.</p>
+          </div>
+          <div class="card">
+            <span class="label eyebrow">Directory</span>
+            <h4>Cities &amp; municipalities</h4>
+            <p>Every LGU in Bulacan, with its official links.</p>
+          </div>
+        </div>
+        <div class="foot label">
+          <span>Section header · square cards · eyebrows</span><span>06</span>
+        </div>
+      </section>
+
+      <!-- 7 Follow a process -->
+      <section class="p proc">
+        <span class="label eyebrow">Provincial service</span>
+        <h3 style="margin-top: 8px">Apply for medical assistance</h3>
+        <div class="facts">
+          <div><span class="label">Who</span>Bulacan residents</div>
+          <div><span class="label">Fee</span>Free</div>
+          <div><span class="label">Time</span>1 working day</div>
+        </div>
+        <ol class="steps">
+          <li><span class="label">01</span>Bring your requirements to the office.</li>
+          <li><span class="label">02</span>Fill in the request form.</li>
+        </ol>
+        <div class="foot label">
+          <span>Follow-a-process pattern · example content</span><span>07</span>
+        </div>
+      </section>
+
+      <!-- 8 Contact block -->
+      <section class="p contact">
+        <div class="name"><b>City of Example</b><span class="flag">City</span></div>
+        <dl>
+          <dt class="label">Trunkline</dt>
+          <dd><a>(044) 000 0000</a></dd>
+          <dt class="label">Email</dt>
+          <dd><a>info@example.gov.ph</a></dd>
+          <dt class="label">Website</dt>
+          <dd><a>example.gov.ph</a></dd>
+          <dt class="label">Verified</dt>
+          <dd>21 Dec 2026</dd>
+        </dl>
+        <div class="foot label"><span>Contact pattern · LGU profile</span><span>08</span></div>
+      </section>
+
+      <!-- 9 System detail -->
+      <section class="p sys">
+        <div class="btns">
+          <span class="btn solid">Find a service</span><span class="btn ghost">Clear filters</span>
+        </div>
+        <div class="flags">
+          <span class="flag">City</span><span class="flag">Municipality</span
+          ><span class="flag outline">Citizen's Charter</span><span class="flag navy">New</span
+          ><span class="flag red">Advisory</span>
+        </div>
+        <a class="arrow">Browse all cities and municipalities</a>
+        <div class="label source">Source · Citizen's Charter 2025 · Checked 21 Dec 2026</div>
+        <div class="foot label">
+          <span>Buttons 44px · flags · arrow link · source line</span><span>09</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
