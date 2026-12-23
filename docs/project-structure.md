@@ -85,7 +85,7 @@ Addresses are public and get shared on Facebook and Messenger, so pick them care
 
 Every page and its nav label is listed in `src/lib/site.ts`.
 
-> **Not done yet:** the Municipalities & Cities page is still at `/lgu`, and existing pages still use the default name `Page`. Both change in #35, after #34 is merged. Build new LGU pages under `/lgus`.
+> **Not done yet:** some existing pages still use the default name `Page`. That changes in #35.
 
 ## Pages
 

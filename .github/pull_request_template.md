@@ -29,7 +29,7 @@ Closes #
 - [ ] This PR covers one task only.
 - [ ] I have performed a self-review of my own code.
 - [ ] I ran `npm run check` on my computer and it passed.
-- [ ] No test files or CI checks added ([why](https://github.com/EJDonato/betterbulacan/blob/main/docs/adr/0002-checks-run-locally-not-in-ci.md)).
+- [ ] No test files or new CI checks added. The data check is the only one we keep ([why](https://github.com/EJDonato/betterbulacan/blob/main/docs/adr/0002-checks-run-locally-not-in-ci.md)).
 - [ ] Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and credit people only, with no AI co-authors ([why](https://github.com/EJDonato/betterbulacan/blob/main/docs/adr/0003-no-ai-agents-as-contributors.md)).
 - [ ] I checked it on a phone-sized screen (for page changes).
 - [ ] Data changes include the source link and the date I checked it.

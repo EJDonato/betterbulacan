@@ -10,7 +10,7 @@ You don't need to be a developer. We also need help with **data** (gathering and
 2. **Pick one that's free** (no assignee) and comment **`/take`**. A bot assigns it to you.
 3. **Do the work**, run `npm run check`, and open a pull request (PR). Write `Closes #123` in the PR so the task closes when it's merged.
 
-> **Open an issue first.** Every pull request starts from an issue, even small fixes. If there's no issue for what you want to do, [open one](https://github.com/EJDonato/betterbulacan/issues/new/choose), say what you plan to change and why, and wait for a maintainer to agree before you start. It saves you from doing work that can't be merged.
+> **Open an issue first.** Every pull request starts from an issue, even small fixes. If there isn't one for your work, [open one first](https://github.com/EJDonato/betterbulacan/issues/new/choose) and say what you plan to change and why. You don't need to wait for approval to start. A maintainer decides what gets merged when reviewing the PR.
 
 4. **Changed your mind or got busy?** Comment **`/drop`**. That's completely fine, the task just goes back to the pool.
 
@@ -89,7 +89,7 @@ Then:
 - Follow the folders and naming in [docs/project-structure.md](docs/project-structure.md).
 - Keep PRs small: one task per PR.
 - Build **mobile-first** and check the page on a phone-sized screen.
-- **Run `npm run check` on your computer** and fix anything it reports. Tests and checks run locally. We don't add tests or CI checks to the repo ([why](docs/adr/0002-checks-run-locally-not-in-ci.md)). Test whatever you like on your computer, but leave test files out of the PR.
+- **Run `npm run check` on your computer** and fix anything it reports. We don't add tests or CI checks to the repo, except the data check, which GitHub runs on PRs that change `data/` ([why](docs/adr/0002-checks-run-locally-not-in-ci.md)). Test whatever you like on your computer, but leave test files out of the PR.
 - **Credit people only, and disclose AI help.** You're welcome to use AI tools, but don't list them as authors or co-authors. Remove lines like `Co-Authored-By: Claude …` or "Generated with …" before you commit. If an AI tool helped, tick the box and name it in the PR's "AI disclosure" section, as BetterGov.ph asks ([why](docs/adr/0003-no-ai-agents-as-contributors.md)).
 - Fill in the PR template.
 

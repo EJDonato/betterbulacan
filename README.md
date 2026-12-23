@@ -42,7 +42,7 @@ npm run dev
 
 Then open http://localhost:3000. Other commands:
 
-- `npm run check`: runs every check below. **Run it before you open a PR.** Checks run on your computer, not in GitHub ([why](docs/adr/0002-checks-run-locally-not-in-ci.md)).
+- `npm run check`: runs every check below. **Run it before you open a PR.** Checks run on your computer. GitHub only runs the data check, on PRs that change `data/` ([why](docs/adr/0002-checks-run-locally-not-in-ci.md)).
 - `npm run build`: production build
 - `npm run lint`: check the code with ESLint
 - `npm run format`: format the code with Prettier

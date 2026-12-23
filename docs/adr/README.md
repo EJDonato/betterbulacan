@@ -9,7 +9,7 @@ Write one only when a choice is **hard to undo**, **would surprise a new contrib
 | #                                              | Decision                                    |
 | ---------------------------------------------- | ------------------------------------------- |
 | [0001](0001-data-as-json-files-in-the-repo.md) | Data lives as JSON files in the repo        |
-| [0002](0002-checks-run-locally-not-in-ci.md)   | Tests and checks run locally, not in CI     |
+| [0002](0002-checks-run-locally-not-in-ci.md)   | Checks run locally, except the data check   |
 | [0003](0003-no-ai-agents-as-contributors.md)   | AI tools are never credited as contributors |
 
 ## Adding one
