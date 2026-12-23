@@ -1,7 +1,7 @@
 name: Report wrong or outdated info
 description: Tell us if something on the site is incorrect, missing or out of date
-title: "[Data error] "
-labels: ["type: data-error"]
+title: '[Data error] '
+labels: ['type: data-error']
 body:
   - type: markdown
     attributes:

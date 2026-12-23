@@ -85,16 +85,14 @@ Addresses are public and get shared on Facebook and Messenger, so pick them care
 
 Every page and its nav label is listed in `src/lib/site.ts`.
 
-> **Not done yet:** some existing pages still use the default name `Page`. That changes in #35.
-
 ## Pages
 
 Each `page.tsx` exports a typed `metadata` and a default component named after the page:
 
 ```tsx
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: "Provincial Services" };
+export const metadata: Metadata = { title: 'Provincial Services' };
 
 export default function ServicesPage() {
   // ...
@@ -124,4 +122,4 @@ chore: pin Node 22 in .nvmrc
 
 `.editorconfig` (the same as BetterGov.ph's) sets UTF-8, 2-space indents, LF line endings and a final newline, and `.gitattributes` keeps LF line endings in git on every OS. `.nvmrc` pins Node 22: run `nvm use` or `fnm use` before `npm install`.
 
-Prettier and ESLint move to BetterGov.ph's settings (single quotes, 80 columns, no lint warnings) in #35. Until then, `npm run format` uses the current `.prettierrc`.
+Prettier and ESLint follow BetterGov.ph's settings: single quotes, 80 columns and sorted Tailwind classes (`.prettierrc`), and `npm run lint` fails on any warning. Run `npm run format` before you commit.

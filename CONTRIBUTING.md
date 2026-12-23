@@ -32,7 +32,6 @@ You claim a task by writing a comment on its issue. A bot reads it and does the 
 **What the bot may say instead**
 
 - _The task is already taken._ Someone else is assigned. Pick another task, or ask in the issue if they'd like help.
-- _You already have 2 open tasks._ Finish or `/drop` one first. The limit is 2 so there's always something left for others.
 - _The task is closed._ Choose an open one.
 - _It couldn't assign you._ A maintainer will assign you manually.
 
@@ -59,11 +58,12 @@ Labels help you find something that fits:
 | `type: feature` / `type: data` / `type: content` / `type: design` | The kind of work: code, data, writing or design                    |
 | `bug` / `type: data-error` / `type: idea`                         | Reports from anyone: something broken, wrong info, or a suggestion |
 
-**No assignee = free to take.** If someone is assigned, they're working on it.
+**No assignee = free to take.** If someone is assigned, they're working on it or about to start.
 
 **A few simple rules**
 
-- Take **up to 2 tasks at a time**, so there's always something left for others.
+- **Comment `/take` before you start**, so your name is on the task. The **Assignees** list is how everyone sees who is doing, or about to do, each one.
+- There's **no limit** on how many tasks you can take. Only take what you're working on or plan to start soon, so there's always something left for others.
 - If you can't continue, comment `/drop` or just say so. No explanation needed.
 - If a task has had **no update for 14 days**, a maintainer may ask in the issue and then free it up for others. It's not a penalty, you can take it again anytime.
 - Unsure about a task? Ask in the issue or on [Discord](https://discord.gg/Wm3cD96hWR) before you start.

@@ -244,7 +244,9 @@
     "id": "legal-advice",
     "name": "Pagbibigay ng Payong Ligal (Legal Advice)",
     "category": "Legal help",
-    "requirements": ["Mga dokumentong may kinalaman sa kaso o suliraning inilalapit"],
+    "requirements": [
+      "Mga dokumentong may kinalaman sa kaso o suliraning inilalapit"
+    ],
     "steps": [
       "Makipag-ugnayan sa tanggapan hinggil sa kinakailangan na payong ligal",
       "Sagutan ang legal advice form na ibinigay ng kawani",
@@ -263,7 +265,10 @@
     "id": "daily-job-referral",
     "name": "Wage Employment Facilitation – Daily Job Referral",
     "category": "Jobs",
-    "requirements": ["Resumé", "Barangay Certification for First-Time Jobseekers"],
+    "requirements": [
+      "Resumé",
+      "Barangay Certification for First-Time Jobseekers"
+    ],
     "steps": [
       "Wage Employment Facilitation – Daily Job Referral",
       "Sagutan ang Public Employment Service Office (PESO) Employment Information System Form",

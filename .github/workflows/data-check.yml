@@ -3,7 +3,7 @@ name: Data check
 
 on:
   pull_request:
-    paths: ["data/**", "scripts/validate-data.mjs", "package.json"]
+    paths: ['data/**', 'scripts/validate-data.mjs', 'package.json']
 
 jobs:
   validate:
