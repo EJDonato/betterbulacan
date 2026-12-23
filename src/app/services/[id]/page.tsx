@@ -1,30 +1,42 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { PageMasthead } from "@/components/page-masthead";
-import { ReportErrorLink } from "@/components/report-error-link";
-import { SourceLastChecked } from "@/components/source-last-checked";
-import { services } from "@/lib/data";
-import { TEXT_LINK_CLASS } from "@/lib/site";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { PageMasthead } from '@/components/page-masthead';
+import { ReportErrorLink } from '@/components/report-error-link';
+import { SourceLastChecked } from '@/components/source-last-checked';
+import { services } from '@/lib/data';
+import { TEXT_LINK_CLASS } from '@/lib/site';
 
 export const generateStaticParams = () => services.map(({ id }) => ({ id }));
 
-export async function generateMetadata({ params }: PageProps<"/services/[id]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<'/services/[id]'>): Promise<Metadata> {
   const { id } = await params;
   const service = services.find((s) => s.id === id);
   return {
     title: service?.name,
-    description: service && `Requirements, steps, fees and processing time for ${service.name}.`,
+    description:
+      service &&
+      `Requirements, steps, fees and processing time for ${service.name}.`,
   };
 }
 
-function List({ title, items, ordered }: { title: string; items?: string[]; ordered?: boolean }) {
+function List({
+  title,
+  items,
+  ordered,
+}: {
+  title: string;
+  items?: string[];
+  ordered?: boolean;
+}) {
   if (!items?.length) return null;
-  const Tag = ordered ? "ol" : "ul";
+  const Tag = ordered ? 'ol' : 'ul';
   return (
     <section>
       <h2 className="text-ink text-2xl font-semibold">{title}</h2>
       <Tag
-        className={`text-ink-2 mt-3 max-w-2xl space-y-2 pl-6 text-[17px] ${ordered ? "list-decimal" : "list-disc"}`}
+        className={`text-ink-2 mt-3 max-w-2xl space-y-2 pl-6 text-[17px] ${ordered ? 'list-decimal' : 'list-disc'}`}
       >
         {items.map((i) => (
           <li key={i} className="break-words">
@@ -36,16 +48,18 @@ function List({ title, items, ordered }: { title: string; items?: string[]; orde
   );
 }
 
-export default async function Page({ params }: PageProps<"/services/[id]">) {
+export default async function ServicePage({
+  params,
+}: PageProps<'/services/[id]'>) {
   const { id } = await params;
   const s = services.find((x) => x.id === id);
   if (!s) notFound();
 
   const facts = [
-    ["Fees", s.fees],
-    ["Processing time", s.processing_time],
-    ["Office", s.office],
-    ["Contact", s.contact],
+    ['Fees', s.fees],
+    ['Processing time', s.processing_time],
+    ['Office', s.office],
+    ['Contact', s.contact],
   ].filter((f): f is [string, string] => !!f[1]);
 
   return (
@@ -67,7 +81,7 @@ export default async function Page({ params }: PageProps<"/services/[id]">) {
         {s.notes ? <p className="text-ink-2 max-w-2xl">{s.notes}</p> : null}
         <div className="flex flex-col gap-2">
           <SourceLastChecked
-            sourceName={`Citizen's Charter${s.source_page ? `, page ${s.source_page}` : ""}`}
+            sourceName={`Citizen's Charter${s.source_page ? `, page ${s.source_page}` : ''}`}
             sourceUrl={s.source_url}
             lastChecked={s.last_checked}
           />
