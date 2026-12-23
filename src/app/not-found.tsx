@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { PageMasthead } from "@/components/page-masthead";
-import { TEXT_LINK_CLASS } from "@/lib/site";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageMasthead } from '@/components/page-masthead';
+import { TEXT_LINK_CLASS } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "Page not found",
-  description: "The page you asked for is not on Better Bulacan. Go back to the home page.",
+  title: 'Page not found',
+  description:
+    'The page you asked for is not on Better Bulacan. Go back to the home page.',
 };
 
 export default function NotFound() {

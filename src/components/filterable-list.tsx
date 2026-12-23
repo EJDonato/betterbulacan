@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useId, useState } from "react";
-import { TEXT_LINK_CLASS } from "@/lib/site";
+import Link from 'next/link';
+import { useId, useState } from 'react';
+import { TEXT_LINK_CLASS } from '@/lib/site';
 
 export type ListItem = {
   id: string;
@@ -19,7 +19,7 @@ export type ListItem = {
 };
 
 const field =
-  "border-rule bg-background text-ink focus-visible:outline-navy min-h-11 w-full border px-3 text-base focus-visible:outline-2";
+  'border-rule bg-background text-ink focus-visible:outline-navy min-h-11 w-full border px-3 text-base focus-visible:outline-2';
 
 export function FilterableList({
   items,
@@ -31,7 +31,7 @@ export function FilterableList({
   emptyText: string;
 }) {
   const uid = useId();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
   const [picked, setPicked] = useState<Record<string, string>>({});
 
   const options = (name: string) =>
@@ -40,7 +40,11 @@ export function FilterableList({
   const q = query.trim().toLowerCase();
   const shown = items.filter(
     (i) =>
-      (!q || [i.title, ...i.lines, i.searchText ?? ""].join(" ").toLowerCase().includes(q)) &&
+      (!q ||
+        [i.title, ...i.lines, i.searchText ?? '']
+          .join(' ')
+          .toLowerCase()
+          .includes(q)) &&
       filterNames.every((n) => !picked[n] || i.filters[n] === picked[n]),
   );
 
@@ -48,7 +52,10 @@ export function FilterableList({
     <div>
       <div className="flex flex-wrap gap-4">
         <div className="min-w-0 flex-[2_1_100%] md:flex-[2_1_16rem]">
-          <label htmlFor={`${uid}-q`} className="text-ink text-sm font-semibold">
+          <label
+            htmlFor={`${uid}-q`}
+            className="text-ink text-sm font-semibold"
+          >
             Search
           </label>
           <input
@@ -60,13 +67,19 @@ export function FilterableList({
           />
         </div>
         {filterNames.map((name) => (
-          <div key={name} className="min-w-0 flex-[1_1_100%] md:flex-[1_1_10rem]">
-            <label htmlFor={`${uid}-${name}`} className="text-ink text-sm font-semibold">
+          <div
+            key={name}
+            className="min-w-0 flex-[1_1_100%] md:flex-[1_1_10rem]"
+          >
+            <label
+              htmlFor={`${uid}-${name}`}
+              className="text-ink text-sm font-semibold"
+            >
               {name}
             </label>
             <select
               id={`${uid}-${name}`}
-              value={picked[name] ?? ""}
+              value={picked[name] ?? ''}
               onChange={(e) => setPicked({ ...picked, [name]: e.target.value })}
               className={field}
             >
@@ -108,12 +121,18 @@ export function FilterableList({
               {i.footer ? (
                 <p className="text-ink-2 mt-3 flex flex-wrap items-center gap-x-3 text-sm break-words">
                   <span>
-                    Source:{" "}
-                    <a href={i.footer.url} className={TEXT_LINK_CLASS} rel="noreferrer">
+                    Source:{' '}
+                    <a
+                      href={i.footer.url}
+                      className={TEXT_LINK_CLASS}
+                      rel="noreferrer"
+                    >
                       {i.footer.label}
                     </a>
                   </span>
-                  <span className="sm:before:mr-3 sm:before:content-['·']">{i.footer.note}</span>
+                  <span className="sm:before:mr-3 sm:before:content-['·']">
+                    {i.footer.note}
+                  </span>
                 </p>
               ) : null}
             </li>

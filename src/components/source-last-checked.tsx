@@ -1,4 +1,4 @@
-import { TEXT_LINK_CLASS } from "@/lib/site";
+import { TEXT_LINK_CLASS } from '@/lib/site';
 
 type SourceLastCheckedProps = {
   sourceName: string;
@@ -12,18 +12,22 @@ function formatCheckedDate(value: string) {
     return value;
   }
 
-  return new Intl.DateTimeFormat("en-PH", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
+  return new Intl.DateTimeFormat('en-PH', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
   }).format(date);
 }
 
-export function SourceLastChecked({ sourceName, sourceUrl, lastChecked }: SourceLastCheckedProps) {
+export function SourceLastChecked({
+  sourceName,
+  sourceUrl,
+  lastChecked,
+}: SourceLastCheckedProps) {
   return (
     <p className="text-ink-2 flex flex-wrap items-center gap-x-3 text-sm leading-relaxed break-words">
       <span>
-        Source:{" "}
+        Source:{' '}
         <a href={sourceUrl} className={TEXT_LINK_CLASS} rel="noreferrer">
           {sourceName}
         </a>

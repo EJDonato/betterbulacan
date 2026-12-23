@@ -1,7 +1,7 @@
 name: Idea or suggestion
 description: Suggest a feature or improvement for Better Bulacan
-title: "[Idea] "
-labels: ["type: idea"]
+title: '[Idea] '
+labels: ['type: idea']
 body:
   - type: textarea
     id: idea

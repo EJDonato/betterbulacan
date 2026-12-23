@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
-import { REPORT_ERROR_URL, SITE_URL } from "@/lib/site";
+import { usePathname } from 'next/navigation';
+import { useSyncExternalStore } from 'react';
+import { REPORT_ERROR_URL, SITE_URL } from '@/lib/site';
 
 function reportHref(pageUrl: string) {
   return `${REPORT_ERROR_URL}&title=${encodeURIComponent(`[Data error] ${pageUrl}`)}&page=${encodeURIComponent(pageUrl)}`;

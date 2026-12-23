@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { PageMasthead } from "@/components/page-masthead";
-import { lgus, typeLabel } from "@/lib/data";
-import { TEXT_LINK_CLASS } from "@/lib/site";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageMasthead } from '@/components/page-masthead';
+import { lgus, typeLabel } from '@/lib/data';
+import { TEXT_LINK_CLASS } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "Municipalities & Cities",
+  title: 'Municipalities & Cities',
   description:
     "Bulacan's cities and municipalities, with their official websites and contact details.",
 };
 
-export default function Page() {
+export default function LgusPage() {
   return (
     <main>
       <PageMasthead

@@ -1,11 +1,11 @@
-import documentsJson from "../../data/documents.json";
-import lgusJson from "../../data/lgus.json";
-import servicesJson from "../../data/services.json";
+import documentsJson from '../../data/documents.json';
+import lgusJson from '../../data/lgus.json';
+import servicesJson from '../../data/services.json';
 
 export type Lgu = {
   id: string;
   name: string;
-  type: "city" | "municipality";
+  type: 'city' | 'municipality';
   website?: string;
   better_lgu_url?: string | null;
   contact?: string;
@@ -47,5 +47,7 @@ export const lgus = lgusJson as Lgu[];
 export const services = servicesJson as Service[];
 export const documents = documentsJson as Document[];
 
-export const lguName = (id: string) => lgus.find((l) => l.id === id)?.name ?? id;
-export const typeLabel = (t: Lgu["type"]) => (t === "city" ? "City" : "Municipality");
+export const lguName = (id: string) =>
+  lgus.find((l) => l.id === id)?.name ?? id;
+export const typeLabel = (t: Lgu['type']) =>
+  t === 'city' ? 'City' : 'Municipality';
