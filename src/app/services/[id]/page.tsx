@@ -26,8 +26,8 @@ function List({ title, items, ordered }: { title: string; items?: string[]; orde
       <Tag
         className={`text-ink-2 mt-3 max-w-2xl space-y-2 pl-6 text-[17px] ${ordered ? "list-decimal" : "list-disc"}`}
       >
-        {items.map((i) => (
-          <li key={i} className="break-words">
+        {items.map((i, n) => (
+          <li key={n} className="break-words">
             {i}
           </li>
         ))}
