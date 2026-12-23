@@ -81,6 +81,7 @@ Addresses are public and get shared on Facebook and Messenger, so pick them care
 | Provincial Services     | `/services`     | `data/services.json`  |
 | Municipalities & Cities | `/lgus`         | `data/lgus.json`      |
 | Transparency            | `/transparency` | `data/documents.json` |
+| Hotlines                | `/hotlines`     | `data/hotlines.json`  |
 | About                   | `/about`        |                       |
 
 Every page and its nav label is listed in `src/lib/site.ts`.

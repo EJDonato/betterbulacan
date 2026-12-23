@@ -1,0 +1,172 @@
+[
+  {
+    "id": "bulacan-rescue",
+    "name": "Bulacan Rescue (PDRRMO)",
+    "lgu": "province",
+    "category": "Rescue",
+    "numbers": ["911", "791-0566", "0905-333-3319", "0942-367-1455"],
+    "notes": "Trauma, medical, fire and drowning emergencies anywhere in the province.",
+    "source_url": "https://pdrrmo.bulacan.gov.ph/contact-us/",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "bulacan-red-cross",
+    "name": "Bulacan Red Cross",
+    "lgu": "province",
+    "category": "Medical",
+    "numbers": ["(044) 662-5922", "0923-407-9909"],
+    "notes": "",
+    "source_url": "https://calumpit.gov.ph/emergency-hotlines/",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "bulacan-medical-center",
+    "name": "Bulacan Medical Center",
+    "lgu": "city-of-malolos",
+    "category": "Medical",
+    "numbers": ["+63(44) 791-0630"],
+    "notes": "Citizen's Charter 2026, page 307.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "baliuag-district-hospital",
+    "name": "Baliuag District Hospital",
+    "lgu": "city-of-baliwag",
+    "category": "Medical",
+    "numbers": ["+63(44) 766-2338", "+63(44) 766-2364"],
+    "notes": "Citizen's Charter 2026, page 307.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "gregorio-del-pilar-district-hospital",
+    "name": "Gregorio Del Pilar District Hospital",
+    "lgu": "bulakan",
+    "category": "Medical",
+    "numbers": ["+63(44) 792-0119"],
+    "notes": "Citizen's Charter 2026, page 308.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "calumpit-district-hospital",
+    "name": "Calumpit District Hospital",
+    "lgu": "calumpit",
+    "category": "Medical",
+    "numbers": ["+63(44) 675-1917"],
+    "notes": "Citizen's Charter 2026, page 307.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "emilio-g-perez-district-hospital",
+    "name": "Emilio G. Perez District Hospital",
+    "lgu": "hagonoy",
+    "category": "Medical",
+    "numbers": ["+63(44) 793-0092", "+63(44) 793-3497"],
+    "notes": "Citizen's Charter 2026, page 308.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "plaridel-infirmary-hospital",
+    "name": "Plaridel Infirmary Hospital",
+    "lgu": "plaridel",
+    "category": "Medical",
+    "numbers": ["+63(44) 931-2516"],
+    "notes": "Citizen's Charter 2026, page 308.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "san-miguel-district-hospital",
+    "name": "San Miguel District Hospital",
+    "lgu": "san-miguel",
+    "category": "Medical",
+    "numbers": ["+63(44) 764-0130"],
+    "notes": "Citizen's Charter 2026, page 307.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "rogaciano-m-mercado-memorial-hospital",
+    "name": "Rogaciano M. Mercado Memorial Hospital",
+    "lgu": "santa-maria",
+    "category": "Medical",
+    "numbers": ["+63(44) 641-3038"],
+    "notes": "Citizen's Charter 2026, page 308.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "calumpit-rescue",
+    "name": "Calumpit Rescue",
+    "lgu": "calumpit",
+    "category": "Rescue",
+    "numbers": ["(044) 462-1469", "09660713008", "09623515944"],
+    "notes": "",
+    "source_url": "https://calumpit.gov.ph/emergency-hotlines/",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "calumpit-police",
+    "name": "Calumpit PNP",
+    "lgu": "calumpit",
+    "category": "Police",
+    "numbers": ["0998-598-5380", "0995-966-4427", "0943-197-8736"],
+    "notes": "",
+    "source_url": "https://calumpit.gov.ph/emergency-hotlines/",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "calumpit-fire",
+    "name": "Calumpit BFP",
+    "lgu": "calumpit",
+    "category": "Fire",
+    "numbers": ["(044) 913-7289", "0923-585-8070"],
+    "notes": "",
+    "source_url": "https://calumpit.gov.ph/emergency-hotlines/",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "marilao-command-center",
+    "name": "Marilao Command Center",
+    "lgu": "marilao",
+    "category": "Rescue",
+    "numbers": ["0925-888-8111"],
+    "notes": "",
+    "source_url": "https://marilao.gov.ph/",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "marilao-mdrrmo",
+    "name": "Marilao MDRRMO",
+    "lgu": "marilao",
+    "category": "Rescue",
+    "numbers": ["0969-462-2952"],
+    "notes": "",
+    "source_url": "https://marilao.gov.ph/",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "marilao-police",
+    "name": "Marilao Police Station",
+    "lgu": "marilao",
+    "category": "Police",
+    "numbers": ["0998-598-5385"],
+    "notes": "",
+    "source_url": "https://marilao.gov.ph/",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "marilao-fire",
+    "name": "Marilao Fire Department",
+    "lgu": "marilao",
+    "category": "Fire",
+    "numbers": ["0932-379-7359"],
+    "notes": "",
+    "source_url": "https://marilao.gov.ph/",
+    "last_checked": "2026-12-23"
+  }
+]
