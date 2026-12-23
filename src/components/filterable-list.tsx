@@ -20,7 +20,7 @@ export type ListItem = {
 };
 
 const field =
-  "border-rule bg-background text-ink focus-visible:outline-navy min-h-11 w-full border px-3 text-base focus-visible:outline-2";
+  "border-ink-2 bg-background text-ink focus-visible:outline-navy min-h-11 w-full border px-3 text-base focus-visible:outline-2";
 
 // The URL is the only place the search and filters are kept, e.g. /services?q=permit&category=Health.
 // Reading it as a store keeps typing in step with the URL and leaves the full list in the static HTML.
