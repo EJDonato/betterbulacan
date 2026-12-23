@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format-date";
 import { TEXT_LINK_CLASS } from "@/lib/site";
 
 type SourceLastCheckedProps = {
@@ -5,19 +6,6 @@ type SourceLastCheckedProps = {
   sourceUrl: string;
   lastChecked: string;
 };
-
-function formatCheckedDate(value: string) {
-  const date = new Date(`${value}T00:00:00`);
-  if (Number.isNaN(date.getTime())) {
-    return value;
-  }
-
-  return new Intl.DateTimeFormat("en-PH", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(date);
-}
 
 export function SourceLastChecked({ sourceName, sourceUrl, lastChecked }: SourceLastCheckedProps) {
   return (
@@ -30,7 +18,7 @@ export function SourceLastChecked({ sourceName, sourceUrl, lastChecked }: Source
       </span>
       {/* The dot only shows when both parts fit on one line, so it never starts a wrapped line. */}
       <span className="sm:before:mr-3 sm:before:content-['·']">
-        Last checked: {formatCheckedDate(lastChecked)}
+        Last checked: {formatDate(lastChecked)}
       </span>
     </p>
   );

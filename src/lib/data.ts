@@ -53,3 +53,33 @@ export const lguName = (id: string) =>
     ? "Provincial Government of Bulacan"
     : (lgus.find((l) => l.id === id)?.name ?? id);
 export const typeLabel = (t: Lgu["type"]) => (t === "city" ? "City" : "Municipality");
+
+export type Update = { href: string; title: string; detail: string; label: string; date: string };
+
+// The newest entries across all data files. Entries from the same day keep this order.
+export const latestUpdates = (count: number): Update[] =>
+  [
+    ...documents.map((d) => ({
+      href: d.url,
+      title: d.title,
+      detail: [lguName(d.lgu), d.year].filter(Boolean).join(", "),
+      label: "Added",
+      date: d.date_added,
+    })),
+    ...services.map((s) => ({
+      href: `/services/${s.id}`,
+      title: s.name,
+      detail: "Provincial service",
+      label: "Checked",
+      date: s.last_checked,
+    })),
+    ...lgus.map((l) => ({
+      href: `/lgus/${l.id}`,
+      title: l.name,
+      detail: typeLabel(l.type),
+      label: "Checked",
+      date: l.last_checked,
+    })),
+  ]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, count);
