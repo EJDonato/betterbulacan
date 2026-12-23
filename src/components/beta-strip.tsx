@@ -1,7 +1,7 @@
-import { BETTERGOV_URL } from "@/lib/site";
+import { BETTERGOV_URL } from '@/lib/site';
 
 const MESSAGE =
-  "Better Bulacan is built by volunteers of BetterGov.ph, a civic technology and open-source movement.";
+  'Better Bulacan is built by volunteers of BetterGov.ph, a civic technology and open-source movement.';
 
 export function BetaStrip() {
   return (
@@ -21,13 +21,18 @@ export function BetaStrip() {
             <span className="pr-12 whitespace-nowrap motion-reduce:whitespace-normal">
               {MESSAGE}
             </span>
-            <span aria-hidden="true" className="pr-12 whitespace-nowrap motion-reduce:hidden">
+            <span
+              aria-hidden="true"
+              className="pr-12 whitespace-nowrap motion-reduce:hidden"
+            >
               {MESSAGE}
             </span>
           </span>
         </a>
 
-        <p className="hidden min-w-0 flex-1 md:block xl:whitespace-nowrap">{MESSAGE}</p>
+        <p className="hidden min-w-0 flex-1 md:block xl:whitespace-nowrap">
+          {MESSAGE}
+        </p>
         <a
           href={BETTERGOV_URL}
           rel="noreferrer"

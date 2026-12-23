@@ -1,45 +1,45 @@
-import type { Metadata } from "next";
-import { Figtree, Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import { SiteFooter } from "@/components/site-footer";
-import { BetaStrip } from "@/components/beta-strip";
-import { SiteHeader } from "@/components/site-header";
-import { SITE_URL } from "@/lib/site";
+import type { Metadata } from 'next';
+import { Figtree, Inter, JetBrains_Mono } from 'next/font/google';
+import './globals.css';
+import { SiteFooter } from '@/components/site-footer';
+import { BetaStrip } from '@/components/beta-strip';
+import { SiteHeader } from '@/components/site-header';
+import { SITE_URL } from '@/lib/site';
 
 const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
+  variable: '--font-inter',
+  subsets: ['latin'],
+  display: 'swap',
 });
 
 const figtree = Figtree({
-  variable: "--font-figtree",
-  subsets: ["latin"],
-  display: "swap",
+  variable: '--font-figtree',
+  subsets: ['latin'],
+  display: 'swap',
 });
 
 const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
+  variable: '--font-jetbrains',
+  subsets: ['latin'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Better Bulacan",
-    template: "%s | Better Bulacan",
+    default: 'Better Bulacan',
+    template: '%s | Better Bulacan',
   },
   description:
-    "A community project that makes Bulacan government services and information easier to find.",
+    'A community project that makes Bulacan government services and information easier to find.',
   openGraph: {
-    siteName: "Better Bulacan",
-    type: "website",
-    locale: "en_PH",
+    siteName: 'Better Bulacan',
+    type: 'website',
+    locale: 'en_PH',
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"

@@ -1,41 +1,42 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { NAV } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { NAV } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
   const linkClass = (href: string) =>
     cn(
-      "flex min-h-11 items-center px-3 text-sm font-medium text-ink hover:bg-navy-tint hover:text-navy-ink",
-      isActive(href) && "bg-navy-tint text-navy-ink",
+      'flex min-h-11 items-center px-3 text-sm font-medium text-ink hover:bg-navy-tint hover:text-navy-ink',
+      isActive(href) && 'bg-navy-tint text-navy-ink',
     );
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         setOpen(false);
       }
     };
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia('(min-width: 1024px)');
     const onDesktop = () => {
       if (desktop.matches) {
         setOpen(false);
       }
     };
 
-    window.addEventListener("keydown", onKeyDown);
-    desktop.addEventListener("change", onDesktop);
+    window.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onDesktop);
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      desktop.removeEventListener("change", onDesktop);
+      window.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onDesktop);
     };
   }, []);
 
@@ -52,7 +53,7 @@ export function SiteHeader() {
         <button
           type="button"
           className="text-ink hover:bg-navy-tint inline-flex size-11 items-center justify-center lg:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen(!open)}
@@ -66,7 +67,7 @@ export function SiteHeader() {
               key={href}
               href={href}
               className={linkClass(href)}
-              aria-current={isActive(href) ? "page" : undefined}
+              aria-current={isActive(href) ? 'page' : undefined}
             >
               {label}
             </Link>
@@ -84,8 +85,8 @@ export function SiteHeader() {
             <Link
               key={href}
               href={href}
-              className={cn(linkClass(href), "w-full")}
-              aria-current={isActive(href) ? "page" : undefined}
+              className={cn(linkClass(href), 'w-full')}
+              aria-current={isActive(href) ? 'page' : undefined}
               onClick={() => setOpen(false)}
             >
               {label}
