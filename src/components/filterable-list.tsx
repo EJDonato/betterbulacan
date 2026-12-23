@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useId, useSyncExternalStore } from "react";
 import { TEXT_LINK_CLASS } from "@/lib/site";
 
 export type ListItem = {
@@ -21,6 +22,36 @@ export type ListItem = {
 const field =
   "border-rule bg-background text-ink focus-visible:outline-navy min-h-11 w-full border px-3 text-base focus-visible:outline-2";
 
+// The URL is the only place the search and filters are kept, e.g. /services?q=permit&category=Health.
+// Reading it as a store keeps typing in step with the URL and leaves the full list in the static HTML.
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  window.addEventListener("popstate", listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("popstate", listener);
+  };
+}
+
+function setParam(key: string, value: string) {
+  const params = new URLSearchParams(window.location.search);
+  if (value) params.set(key, value);
+  else params.delete(key);
+  const query = params.toString();
+  window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
+  notify();
+}
+
+// Catches links that change the query on the same page, like the nav link back to /services.
+function UrlWatcher() {
+  const params = useSearchParams();
+  useEffect(notify, [params]);
+  return null;
+}
+
 export function FilterableList({
   items,
   filterNames,
@@ -31,11 +62,24 @@ export function FilterableList({
   emptyText: string;
 }) {
   const uid = useId();
-  const [query, setQuery] = useState("");
-  const [picked, setPicked] = useState<Record<string, string>>({});
+  const search = useSyncExternalStore(
+    subscribe,
+    () => window.location.search,
+    () => "",
+  );
+  const params = new URLSearchParams(search);
+  const query = params.get("q") ?? "";
 
   const options = (name: string) =>
     [...new Set(items.map((i) => i.filters[name]).filter(Boolean))].sort();
+
+  // A value that isn't an option, such as an old or mistyped link, counts as "All".
+  const picked = Object.fromEntries(
+    filterNames.map((n) => {
+      const value = params.get(n.toLowerCase()) ?? "";
+      return [n, options(n).includes(value) ? value : ""];
+    }),
+  );
 
   const q = query.trim().toLowerCase();
   const shown = items.filter(
@@ -46,6 +90,9 @@ export function FilterableList({
 
   return (
     <div>
+      <Suspense fallback={null}>
+        <UrlWatcher />
+      </Suspense>
       <div className="flex flex-wrap gap-4">
         <div className="min-w-0 flex-[2_1_100%] md:flex-[2_1_16rem]">
           <label htmlFor={`${uid}-q`} className="text-ink text-sm font-semibold">
@@ -55,7 +102,7 @@ export function FilterableList({
             id={`${uid}-q`}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => setParam("q", e.target.value)}
             className={field}
           />
         </div>
@@ -66,8 +113,8 @@ export function FilterableList({
             </label>
             <select
               id={`${uid}-${name}`}
-              value={picked[name] ?? ""}
-              onChange={(e) => setPicked({ ...picked, [name]: e.target.value })}
+              value={picked[name]}
+              onChange={(e) => setParam(name.toLowerCase(), e.target.value)}
               className={field}
             >
               <option value="">All</option>
