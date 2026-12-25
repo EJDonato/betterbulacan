@@ -1,13 +1,134 @@
 [
   {
-    "id": "example-document",
-    "title": "Example document (not real data)",
-    "lgu": "example-city",
+    "id": "province-citizens-charter-2026",
+    "title": "Updated Citizen's Charter Province of Bulacan",
+    "lgu": "province",
     "year": 2026,
     "document_type": "Citizen's Charter",
-    "url": "https://example.com/document.pdf",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
     "notes": "",
-    "source_url": "https://example.com/transparency",
-    "date_added": "2026-12-21"
+    "source_url": "https://bulacan.gov.ph/government/citizens-charter/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-annual-budget-2026",
+    "title": "Annual Budget",
+    "lgu": "province",
+    "year": 2026,
+    "document_type": "Annual Budget",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/AnnualBudget_2026.pdf",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-annual-budget-2025",
+    "title": "Annual Budget",
+    "lgu": "province",
+    "year": 2025,
+    "document_type": "Annual Budget",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2025/05/AnnualBudget_2025.pdf",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-annual-budget-2024",
+    "title": "Annual Budget",
+    "lgu": "province",
+    "year": 2024,
+    "document_type": "Annual Budget",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2024/05/AnnualBudget_2024.pdf",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-annual-budget-2023",
+    "title": "Annual Budget",
+    "lgu": "province",
+    "year": 2023,
+    "document_type": "Annual Budget",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2023/07/AnnualBudget_2023.pdf",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-annual-procurement-plan-2026",
+    "title": "Annual Procurement Plan",
+    "lgu": "province",
+    "year": 2026,
+    "document_type": "Annual Procurement Plan",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/APP_2026.pdf",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-annual-procurement-plan-2025",
+    "title": "Annual Procurement Plan",
+    "lgu": "province",
+    "year": 2025,
+    "document_type": "Annual Procurement Plan",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2025/05/APP_2025.pdf",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-annual-procurement-plan-2024",
+    "title": "Annual Procurement Plan",
+    "lgu": "province",
+    "year": 2024,
+    "document_type": "Annual Procurement Plan",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2024/05/APP_2024.pdf",
+    "notes": "",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-supplemental-procurement-plan-2025",
+    "title": "Supplemental Procurement Plan (Preceding Year)",
+    "lgu": "province",
+    "year": 2025,
+    "document_type": "Supplemental Procurement Plan",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/SupplementalProcurementPlan_2025.pdf",
+    "notes": "Listed under the 2026 Full Disclosure Report.",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-gad-accomplishment-report-2025",
+    "title": "Annual GAD Accomplishment Report (Preceding Year)",
+    "lgu": "province",
+    "year": 2025,
+    "document_type": "GAD Accomplishment Report",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/GAD_2025.pdf",
+    "notes": "Listed under the 2026 Full Disclosure Report.",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-gad-accomplishment-report-2024",
+    "title": "Annual GAD Accomplishment Report (Preceding Year)",
+    "lgu": "province",
+    "year": 2024,
+    "document_type": "GAD Accomplishment Report",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2025/05/GAD_2024.pdf",
+    "notes": "Listed under the 2025 Full Disclosure Report.",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
+  },
+  {
+    "id": "province-gad-accomplishment-report-2023",
+    "title": "Annual GAD Accomplishment Report (Preceding Year)",
+    "lgu": "province",
+    "year": 2023,
+    "document_type": "GAD Accomplishment Report",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2024/05/GAD_2023.pdf",
+    "notes": "Listed under the 2024 Full Disclosure Report.",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "date_added": "2026-12-23"
   }
 ]

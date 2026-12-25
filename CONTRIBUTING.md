@@ -88,12 +88,25 @@ Then:
 - Write commit messages in [Conventional Commits](https://www.conventionalcommits.org/) style, like BetterGov.ph: `feat(services): add service detail page`, `feat(data): add Malolos to lgus.json`.
 - Follow the folders and naming in [docs/project-structure.md](docs/project-structure.md).
 - Keep PRs small: one task per PR.
-- Build **mobile-first** and check the page on a phone-sized screen.
+- Build **mobile-first**.
+- Do the [three checks](#three-checks-before-a-pr) below.
 - **Run `npm run check` on your computer** and fix anything it reports. We don't add tests or CI checks to the repo, except the data check, which GitHub runs on PRs that change `data/` ([why](docs/adr/0002-checks-run-locally-not-in-ci.md)). Test whatever you like on your computer, but leave test files out of the PR.
 - **Credit people only, and disclose AI help.** You're welcome to use AI tools, but don't list them as authors or co-authors. Remove lines like `Co-Authored-By: Claude …` or "Generated with …" before you commit. If an AI tool helped, tick the box and name it in the PR's "AI disclosure" section, as BetterGov.ph asks ([why](docs/adr/0003-no-ai-agents-as-contributors.md)).
 - Fill in the PR template.
 
 For data and content, you can edit files directly in the GitHub website (press `.` on the repo or the pencil icon on a file). If GitHub isn't your thing, post what you found in Discord and someone will help get it in.
+
+### Three checks before a PR
+
+Do these on your computer. If one fails, fix it and do all three again before you open the PR or start another task.
+
+1. **Code:** run `npm run check`.
+2. **Visual:** look at every page you changed, at phone size (375px wide) and desktop size.
+3. **Interaction:** use what you changed. Click the links and buttons, fill in the fields, go through it with only the keyboard, then try Back and reload.
+
+Only changing data, or a file that isn't a page? The first check is enough. If you edit data on the GitHub website, the data check runs for you.
+
+Can't do one of them? Say so in the PR and a reviewer will help.
 
 ## Data rules
 

@@ -11,13 +11,13 @@ export function BetaStrip() {
           BETA
         </span>
 
-        {/* Phone: the text scrolls past and is the link. Reduced motion: it wraps instead. */}
+        {/* Phone: the text scrolls past and is the link. It pauses on hover and keyboard focus. Reduced motion: it wraps instead. */}
         <a
           href={BETTERGOV_URL}
           rel="noreferrer"
-          className="min-w-0 flex-1 overflow-hidden py-1 md:hidden"
+          className="group min-w-0 flex-1 overflow-hidden py-1 focus-visible:-outline-offset-2 focus-visible:outline-white md:hidden"
         >
-          <span className="animate-marquee flex w-max motion-reduce:w-auto">
+          <span className="animate-marquee flex w-max group-hover:[animation-play-state:paused] group-focus-visible:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
             <span className="pr-12 whitespace-nowrap motion-reduce:whitespace-normal">
               {MESSAGE}
             </span>

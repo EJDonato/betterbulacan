@@ -26,7 +26,12 @@ for (const name of files) {
   }
 }
 
+// "province" is reserved for documents of the Provincial Government, so no LGU can use it as an id.
+const PROVINCE = 'province';
 const lguIds = new Set(data.lgus.map((l) => l.id));
+if (lguIds.has(PROVINCE))
+  errors.push(`lgus.json: "${PROVINCE}" is a reserved id`);
+lguIds.add(PROVINCE);
 for (const d of data.documents) {
   if (!lguIds.has(d.lgu))
     errors.push(`documents.json: "${d.id}" has unknown lgu "${d.lgu}"`);
