@@ -1,4 +1,5 @@
 import documentsJson from '../../data/documents.json';
+import hotlinesJson from '../../data/hotlines.json';
 import lgusJson from '../../data/lgus.json';
 import servicesJson from '../../data/services.json';
 
@@ -42,12 +43,24 @@ export type Document = {
   date_added: string;
 };
 
+export type Hotline = {
+  id: string;
+  name: string;
+  lgu: string;
+  category: 'Rescue' | 'Police' | 'Fire' | 'Medical';
+  numbers: string[];
+  notes?: string;
+  source_url: string;
+  last_checked: string;
+};
+
 // The JSON files are checked against data/schema/ by `npm run validate:data`.
 export const lgus = lgusJson as Lgu[];
 export const services = servicesJson as Service[];
 export const documents = documentsJson as Document[];
+export const hotlines = hotlinesJson as Hotline[];
 
-// "province" marks documents of the Provincial Government, which isn't in lgus.json.
+// "province" marks entries of the Provincial Government, which isn't in lgus.json.
 export const lguName = (id: string) =>
   id === 'province'
     ? 'Provincial Government of Bulacan'

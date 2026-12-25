@@ -31,6 +31,11 @@ const QUICK_LINKS = [
     title: 'Transparency',
     text: "Budgets, Citizen's Charters, and other public documents.",
   },
+  {
+    href: '/hotlines',
+    title: 'Emergency Hotlines',
+    text: 'Rescue, police, fire, and hospital numbers you can tap to call.',
+  },
 ];
 
 const heroButton =
@@ -77,7 +82,7 @@ export default function HomePage() {
         <h2 id="start" className="text-ink text-2xl font-semibold">
           Where do you want to start?
         </h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {QUICK_LINKS.map(({ href, title, text }) => (
             <li key={href}>
               <Link

@@ -1,4 +1,4 @@
-// Checks data/*.json against data/schema/*.schema.json, plus unique ids and that every document's lgu exists.
+// Checks data/*.json against data/schema/*.schema.json, plus unique ids and that every lgu used elsewhere exists.
 import { readFileSync } from 'node:fs';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
@@ -6,7 +6,7 @@ import addFormats from 'ajv-formats';
 const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
-const files = ['lgus', 'services', 'documents'];
+const files = ['lgus', 'services', 'documents', 'hotlines'];
 const data = {};
 const errors = [];
 
@@ -26,15 +26,17 @@ for (const name of files) {
   }
 }
 
-// "province" is reserved for documents of the Provincial Government, so no LGU can use it as an id.
+// "province" is reserved for entries of the Provincial Government, so no LGU can use it as an id.
 const PROVINCE = 'province';
 const lguIds = new Set(data.lgus.map((l) => l.id));
 if (lguIds.has(PROVINCE))
   errors.push(`lgus.json: "${PROVINCE}" is a reserved id`);
 lguIds.add(PROVINCE);
-for (const d of data.documents) {
-  if (!lguIds.has(d.lgu))
-    errors.push(`documents.json: "${d.id}" has unknown lgu "${d.lgu}"`);
+for (const name of ['documents', 'hotlines']) {
+  for (const { id, lgu } of data[name]) {
+    if (!lguIds.has(lgu))
+      errors.push(`${name}.json: "${id}" has unknown lgu "${lgu}"`);
+  }
 }
 
 if (errors.length) {

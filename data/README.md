@@ -11,7 +11,7 @@ The site's information lives here as plain JSON files, so pages still work when 
 
 ## Checking your data
 
-Run `npm run validate:data` before opening a PR. It checks every file against the schemas in `data/schema/`: required fields, date format (`YYYY-MM-DD`), valid links, unique ids, and that each document's `lgu` exists in `lgus.json` or is `"province"`. It also runs as part of `npm run check`, and GitHub runs it on every PR that touches `data/`.
+Run `npm run validate:data` before opening a PR. It checks every file against the schemas in `data/schema/`: required fields, date format (`YYYY-MM-DD`), valid links, unique ids, and that each document's and hotline's `lgu` exists in `lgus.json` or is `"province"`. It also runs as part of `npm run check`, and GitHub runs it on every PR that touches `data/`.
 
 ## Missing a field?
 
@@ -62,3 +62,18 @@ This format is a starting point. Unknown fields are rejected on purpose, so a ne
 | `notes`         | Anything that doesn't fit elsewhere                                  |
 | `source_url`    | The page where you found the document                                |
 | `date_added`    | Date you added it                                                    |
+
+## `hotlines.json`: emergency hotlines
+
+A wrong number can cost someone time in an emergency, so **only use official sources**: the office itself, the city or town's website, or the Provincial Government. If two official sources disagree, leave the number out and ask in the issue.
+
+| Field          | What it is                                                             |
+| -------------- | ---------------------------------------------------------------------- |
+| `id`           | Unique short name                                                      |
+| `name`         | Name of the office or hospital                                         |
+| `lgu`          | `id` from `lgus.json`, or `"province"` if it serves the whole province |
+| `category`     | `"Rescue"`, `"Police"`, `"Fire"` or `"Medical"`                        |
+| `numbers`      | List of phone numbers, as written in the source, one number each       |
+| `notes`        | Anything that doesn't fit elsewhere                                    |
+| `source_url`   | The official page or document                                          |
+| `last_checked` | Date you checked the source                                            |
