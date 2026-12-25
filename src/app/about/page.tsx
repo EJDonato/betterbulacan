@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { BulacanMap } from '@/components/bulacan-map';
+import { JoinBand } from '@/components/join-band';
 import { PageMasthead } from '@/components/page-masthead';
 import { ReportErrorLink } from '@/components/report-error-link';
-import { SourceLastChecked } from '@/components/source-last-checked';
+import { lgus } from '@/lib/data';
+import { formatDate } from '@/lib/format-date';
 import {
-  CONTRIBUTE_URL,
+  CONTAINER_CLASS,
   DISCORD_URL,
   REPO_URL,
   TEXT_LINK_CLASS,
 } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -16,105 +19,240 @@ export const metadata: Metadata = {
     'Learn why Better Bulacan exists, how volunteers check public data, and how you can help.',
 };
 
+const STEPS = [
+  ['Find it', 'A volunteer copies it from an official document or website.'],
+  ['Link it', 'The source link and page number are saved with it.'],
+  ['Check it', 'A maintainer compares the two before it goes live.'],
+  ['Date it', 'The page shows the day someone last checked.'],
+];
+
+const PROMISES = [
+  ['Nonpartisan', 'No campaigning, and no promoting politicians or parties.'],
+  ['Sourced', 'Every piece of data links to its official source.'],
+  ['Open', 'The code and data are public. Anyone can help check them.'],
+  ['Volunteer-friendly', 'Small tasks, and no deadlines forced on anyone.'],
+];
+
+// shortcut: hand-picked open issues, so update this list when they close; upgrade to reading the issues at build time if it gets stale.
+const TASKS = [
+  {
+    issue: 54,
+    title: 'Check the emergency numbers',
+    text: 'Compare our hotline numbers with their official pages and note the date.',
+    skill: 'No code',
+  },
+  {
+    issue: 55,
+    title: 'Spot-check services against the Charter',
+    text: "Compare a few services with their page in the Citizen's Charter.",
+    skill: 'No code',
+  },
+  {
+    issue: 53,
+    title: 'Cross-check the town data',
+    text: 'Check each city and town against the Province’s website.',
+    skill: 'No code',
+  },
+  {
+    issue: 56,
+    title: 'Review the map',
+    text: 'If you know Bulacan, check that each town sits in the right place.',
+    skill: 'No code',
+  },
+];
+
+const portals = lgus.filter((l) => l.better_lgu_url);
+const LIVE = 'fill-navy-2';
+const NONE = 'fill-[#dde4ee]';
+const portalsChecked = portals
+  .map((l) => l.last_checked)
+  .sort()
+  .at(-1);
+
+const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[34px]';
+
 export default function AboutPage() {
   return (
     <main>
       <PageMasthead
-        title="About Better Bulacan"
-        lede="A volunteer community project that makes Bulacan government information easier to find."
+        title="We are neighbors, not the government."
+        lede="Better Bulacan is a nonpartisan volunteer community. We gather public information about the province and make it easier to find and understand."
       />
-      <div className="mx-auto flex max-w-[1040px] flex-col gap-10 px-[18px] py-10 md:px-6 md:py-12 lg:px-8">
-        <section>
-          <h2 className="text-ink text-2xl font-semibold">Mission</h2>
-          <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
-            Better Bulacan helps people find provincial services, city and town
-            information, and public documents without hunting across many
-            websites. We put the facts in one simple place, with the official
-            source and the date a volunteer last checked it.
-          </p>
-        </section>
 
-        <section>
-          <h2 className="text-ink text-2xl font-semibold">
-            How we get and check data
+      <section className={cn(CONTAINER_CLASS, 'py-8 md:py-12')}>
+        <h2 className="text-2xl leading-tight font-bold tracking-tight md:text-[28px]">
+          How a fact gets on this site
+        </h2>
+        <ol className="mt-5 grid gap-6 sm:grid-cols-2 md:mt-7 lg:grid-cols-4 lg:gap-8">
+          {STEPS.map(([title, text], n) => (
+            <li key={title} className="border-navy border-t-4 pt-4">
+              <h3 className="text-xl font-semibold">
+                {n + 1}. {title}
+              </h3>
+              <p className="text-ink-2 mt-1">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="border-rule bg-paper-2 border-y">
+        <div
+          className={cn(
+            CONTAINER_CLASS,
+            'flex flex-wrap gap-x-16 gap-y-5 py-8 md:py-11',
+          )}
+        >
+          <h2 className="flex-[1_1_300px] text-2xl leading-tight font-bold tracking-tight md:text-[28px]">
+            What we promise
           </h2>
-          <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
-            We copy information from official sources such as Citizen&apos;s
-            Charters, LGU websites, and published transparency documents. We do
-            not guess missing details. A second volunteer cross-checks each data
-            change before it goes live.
-          </p>
-          <div className="border-rule bg-paper-2 mt-4 border p-4">
-            <p className="text-ink-2 font-mono text-[11px] tracking-wide uppercase">
-              Example
+          <dl className="border-ink flex-[2_1_560px] border-t-2">
+            {PROMISES.map(([term, text]) => (
+              <div
+                key={term}
+                className="border-rule flex flex-wrap gap-x-16 gap-y-1 border-b py-4 md:py-5"
+              >
+                <dt className="w-44 text-lg font-semibold">{term}</dt>
+                <dd className="text-ink-2 min-w-0 flex-1 basis-60">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section id="help" aria-labelledby="help-title" className="scroll-mt-4">
+        <div
+          className={cn(
+            CONTAINER_CLASS,
+            'flex flex-wrap items-center justify-between gap-4 pt-10 md:pt-14',
+          )}
+        >
+          <div>
+            <h2 id="help-title" className={h2}>
+              Help build Better Bulacan
+            </h2>
+            <p className="text-ink-2 mt-1">
+              You don&apos;t need to code. Pick a small task below, and comment{' '}
+              <code className="bg-paper-2 px-1.5 py-0.5 font-mono text-sm">
+                /take
+              </code>{' '}
+              on the issue to make it yours.
             </p>
-            <p className="text-ink mt-2 text-sm">
-              Every record shows where it came from.
-            </p>
-            <div className="mt-2">
-              <SourceLastChecked
-                sourceName="Better Bulacan data rules"
-                sourceUrl={`${REPO_URL}/blob/main/data/README.md`}
-                lastChecked="2026-12-21"
-              />
-            </div>
           </div>
-        </section>
+          <a
+            href={DISCORD_URL}
+            className="border-navy text-navy hover:bg-navy-tint flex min-h-12 items-center border-2 px-5 font-semibold"
+          >
+            Join the Discord
+          </a>
+        </div>
+        <div className={cn(CONTAINER_CLASS, 'pt-6 pb-10 md:pb-14')}>
+          <ul className="border-ink border-t-2">
+            {TASKS.map((t) => (
+              <li
+                key={t.issue}
+                className="border-rule flex flex-wrap items-center gap-x-8 gap-y-2 border-b px-2 py-4"
+              >
+                <div className="min-w-0 flex-[1_1_420px]">
+                  <h3 className="text-[19px] font-semibold">{t.title}</h3>
+                  <p className="text-ink-2">{t.text}</p>
+                </div>
+                <span className="w-32 font-medium">{t.skill}</span>
+                <a
+                  href={`${REPO_URL}/issues/${t.issue}`}
+                  className="border-navy text-navy hover:bg-navy-tint flex min-h-12 items-center border-2 px-5 font-semibold"
+                >
+                  I&apos;ll do this
+                  <span className="sr-only">: {t.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2">
+            <a
+              href={`${REPO_URL}/issues?q=is%3Aopen+label%3A%22help+wanted%22`}
+              className={TEXT_LINK_CLASS}
+            >
+              See every open task on GitHub
+            </a>
+          </p>
+        </div>
+      </section>
 
-        <section>
-          <h2 className="text-ink text-2xl font-semibold">
-            Team and contributors
-          </h2>
-          <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
-            Better Bulacan is made by volunteers. See everyone who has helped on
-            the{' '}
-            <Link
+      <section
+        aria-labelledby="portals"
+        className="border-rule bg-paper-2 border-y"
+      >
+        <div
+          className={cn(
+            CONTAINER_CLASS,
+            'flex flex-wrap items-center gap-x-16 gap-y-8 py-10 md:py-14',
+          )}
+        >
+          <div className="min-w-0 flex-[1_1_440px]">
+            <h2 id="portals" className={h2}>
+              {portals.length} of {lgus.length} cities and towns have a Better
+              portal
+            </h2>
+            <p className="text-ink-2 mt-3 text-lg">
+              Each portal is built by people from that town. If yours is gray,
+              you could be the one who starts it.
+            </p>
+            <ul className="border-ink mt-6 border-t-2">
+              {portals.map((l) => (
+                <li key={l.id}>
+                  <a
+                    href={l.better_lgu_url ?? undefined}
+                    rel="noreferrer"
+                    className="border-rule hover:bg-navy-tint flex flex-wrap justify-between gap-x-4 border-b px-2 py-3.5"
+                  >
+                    <span className="text-ink font-semibold">{l.name}</span>
+                    <span className="text-navy break-all">
+                      {new URL(l.better_lgu_url ?? '').hostname}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="min-w-0 flex-[1_1_440px]">
+            <BulacanMap
+              towns={lgus}
+              fills={Object.fromEntries(
+                lgus.map((l) => [l.id, l.better_lgu_url ? LIVE : NONE]),
+              )}
+              legend={[
+                { label: `Has a portal (${portals.length})`, className: LIVE },
+                {
+                  label: `None listed (${lgus.length - portals.length})`,
+                  className: NONE,
+                },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      <div className={cn(CONTAINER_CLASS, 'py-8')}>
+        <div className="border-rule flex flex-wrap items-center justify-between gap-x-6 border-t pt-3.5">
+          <p className="font-mono text-[13px] leading-relaxed font-medium uppercase md:text-sm">
+            Portal links collected by volunteers
+            {portalsChecked
+              ? ` · Last checked ${formatDate(portalsChecked)}`
+              : ''}
+          </p>
+          <div className="flex flex-wrap gap-x-6">
+            <a
               href={`${REPO_URL}/graphs/contributors`}
               className={TEXT_LINK_CLASS}
             >
-              GitHub contributors page
-            </Link>
-            .
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-ink text-2xl font-semibold">Disclaimer</h2>
-          <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
-            This is a community project, not an official government website. We
-            are independent of any politician, party, or government office. For
-            official transactions, use the office or website named in the
-            source.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-ink text-2xl font-semibold">How to contribute</h2>
-          <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
-            Anyone can help gather data, write, design, or code. Start with the{' '}
-            <Link href={CONTRIBUTE_URL} className={TEXT_LINK_CLASS}>
-              contributing guide
-            </Link>{' '}
-            or join the conversation on{' '}
-            <Link href={DISCORD_URL} className={TEXT_LINK_CLASS}>
-              Discord
-            </Link>
-            . You can also open the project on{' '}
-            <Link href={REPO_URL} className={TEXT_LINK_CLASS}>
-              GitHub
-            </Link>
-            .
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-ink text-2xl font-semibold">Found a mistake?</h2>
-          <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
-            Tell us and a volunteer will check it against the official source.
-          </p>
-          <ReportErrorLink className={TEXT_LINK_CLASS} />
-        </section>
+              Everyone who has helped
+            </a>
+            <ReportErrorLink className={TEXT_LINK_CLASS} />
+          </div>
+        </div>
       </div>
+
+      <JoinBand />
     </main>
   );
 }

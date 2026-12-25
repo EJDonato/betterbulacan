@@ -60,6 +60,13 @@ export const services = servicesJson as Service[];
 export const documents = documentsJson as Document[];
 export const hotlines = hotlinesJson as Hotline[];
 
+// The 2026 Citizen's Charter. Its cover, public/charter-cover.jpg, is shown wherever it's the source.
+export const CHARTER_URL =
+  'https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf';
+
+// The Charter writes "Wala" (none) for services without a fee.
+export const isFree = (fees?: string) => fees === 'Wala';
+
 // "province" marks entries of the Provincial Government, which isn't in lgus.json.
 export const lguName = (id: string) =>
   id === 'province'
@@ -67,39 +74,3 @@ export const lguName = (id: string) =>
     : (lgus.find((l) => l.id === id)?.name ?? id);
 export const typeLabel = (t: Lgu['type']) =>
   t === 'city' ? 'City' : 'Municipality';
-
-export type Update = {
-  href: string;
-  title: string;
-  detail: string;
-  label: string;
-  date: string;
-};
-
-// The newest entries across all data files. Entries from the same day keep this order.
-export const latestUpdates = (count: number): Update[] =>
-  [
-    ...documents.map((d) => ({
-      href: d.url,
-      title: d.title,
-      detail: [lguName(d.lgu), d.year].filter(Boolean).join(', '),
-      label: 'Added',
-      date: d.date_added,
-    })),
-    ...services.map((s) => ({
-      href: `/services/${s.id}`,
-      title: s.name,
-      detail: 'Provincial service',
-      label: 'Checked',
-      date: s.last_checked,
-    })),
-    ...lgus.map((l) => ({
-      href: `/lgus/${l.id}`,
-      title: l.name,
-      detail: typeLabel(l.type),
-      label: 'Checked',
-      date: l.last_checked,
-    })),
-  ]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, count);

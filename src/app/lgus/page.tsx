@@ -1,42 +1,48 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { PageMasthead } from '@/components/page-masthead';
-import { lgus, typeLabel } from '@/lib/data';
-import { TEXT_LINK_CLASS } from '@/lib/site';
-import { BulacanMap } from './_components/bulacan-map';
+import { hotlines, lgus } from '@/lib/data';
+import { formatDate } from '@/lib/format-date';
+import { CONTAINER_CLASS } from '@/lib/site';
+import { cn } from '@/lib/utils';
+import { TownBrowser, TownSearch, type Town } from './_components/town-browser';
 
 export const metadata: Metadata = {
   title: 'Municipalities & Cities',
   description:
-    "Bulacan's cities and municipalities, with their official websites and contact details.",
+    "Bulacan's cities and municipalities, with their emergency numbers, websites and contact details.",
 };
+
+const towns: Town[] = lgus.map((l) => ({
+  id: l.id,
+  name: l.name,
+  type: l.type,
+  website: l.website,
+  better_lgu_url: l.better_lgu_url,
+  hotlines: hotlines
+    .filter((h) => h.lgu === l.id)
+    .map(({ id, name, numbers }) => ({ id, name, numbers })),
+}));
+
+const lastChecked = lgus
+  .map((l) => l.last_checked)
+  .sort()
+  .at(-1);
 
 export default function LgusPage() {
   return (
     <main>
       <PageMasthead
         title="Municipalities & Cities"
-        lede="Every city and municipality in Bulacan, with a link to its official site. This list is still being filled in."
-      />
-      <div className="mx-auto max-w-[1040px] px-[18px] py-10 md:px-6 md:py-12 lg:px-8">
-        <details className="mb-8">
-          <summary className="text-navy focus-visible:outline-navy min-h-11 cursor-pointer py-2 font-semibold focus-visible:outline-2">
-            Find it on a map
-          </summary>
-          <BulacanMap />
-        </details>
-        <ul className="grid gap-4 md:grid-cols-2">
-          {lgus.map((l) => (
-            <li key={l.id} className="border-rule border p-5">
-              <h2 className="text-lg font-semibold break-words">
-                <Link href={`/lgus/${l.id}`} className={TEXT_LINK_CLASS}>
-                  {l.name}
-                </Link>
-              </h2>
-              <p className="text-ink-2 mt-1">{typeLabel(l.type)}</p>
-            </li>
-          ))}
-        </ul>
+        lede={`Emergency numbers and links for all ${lgus.length}.`}
+      >
+        <TownSearch />
+      </PageMasthead>
+      <TownBrowser towns={towns} />
+      <div className={cn(CONTAINER_CLASS, 'pt-6 pb-6 lg:pt-10 lg:pb-10')}>
+        <p className="border-rule border-t pt-3.5 font-mono text-[13px] leading-relaxed font-medium uppercase md:text-sm">
+          Source · bulacan.gov.ph, cities and municipalities · Area code 044
+          {lastChecked ? ` · Last checked ${formatDate(lastChecked)}` : ''}
+        </p>
       </div>
     </main>
   );
