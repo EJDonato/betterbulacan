@@ -3,7 +3,9 @@ import { Phone } from 'lucide-react';
 import { PageMasthead } from '@/components/page-masthead';
 import { SourceLastChecked } from '@/components/source-last-checked';
 import { hotlines, lgus, type Hotline } from '@/lib/data';
-import { HOTLINES_PH_URL, TEXT_LINK_CLASS } from '@/lib/site';
+import { telHref } from '@/lib/phone';
+import { CONTAINER_CLASS, HOTLINES_PH_URL, TEXT_LINK_CLASS } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Emergency Hotlines',
@@ -17,14 +19,6 @@ const groups = [
 ]
   .map((g) => ({ ...g, entries: hotlines.filter((h) => h.lgu === g.id) }))
   .filter((g) => g.entries.length);
-
-// Numbers are stored as written in the source. Bulacan landlines without an area code get 044.
-function telHref(number: string) {
-  const digits = number.replace(/\D/g, '');
-  if (digits === '911') return 'tel:911';
-  if (digits.length === 7) return `tel:+6344${digits}`;
-  return `tel:+${digits.replace(/^0/, '63')}`;
-}
 
 function HotlineCard({ hotline: h }: { hotline: Hotline }) {
   return (
@@ -64,7 +58,9 @@ export default function HotlinesPage() {
         title="Emergency Hotlines"
         lede="Tap a number to call. Every number comes from an official source."
       />
-      <div className="mx-auto flex max-w-[1040px] flex-col gap-10 px-[18px] py-10 md:px-6 md:py-12 lg:px-8">
+      <div
+        className={cn(CONTAINER_CLASS, 'flex flex-col gap-10 py-8 md:py-12')}
+      >
         <a
           href="tel:911"
           className="bg-navy-ink focus-visible:outline-navy flex min-h-16 items-center gap-4 p-5 text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"

@@ -1,23 +1,31 @@
 import Link from 'next/link';
 import { ReportErrorLink } from '@/components/report-error-link';
-import { CONTRIBUTE_URL, REPO_URL, TEXT_LINK_CLASS } from '@/lib/site';
+import { CONTAINER_CLASS, REPO_URL } from '@/lib/site';
+import { cn } from '@/lib/utils';
+
+const link = 'flex min-h-11 items-center underline underline-offset-4';
 
 export function SiteFooter() {
   return (
-    <footer className="border-rule bg-paper-2 border-t">
-      <div className="text-ink-2 mx-auto flex max-w-[1040px] flex-col gap-2 px-[18px] py-4 md:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <p className="max-w-xl py-2">
+    <footer className="band bg-navy-ink text-[15px] text-white">
+      <div
+        className={cn(
+          CONTAINER_CLASS,
+          'flex flex-wrap items-center justify-between gap-x-8 gap-y-1 pt-5 pb-6 md:pb-7',
+        )}
+      >
+        <p>
           Better Bulacan is a community project, not an official government
           website.
         </p>
-        <div className="flex flex-wrap gap-x-4">
-          <Link href={REPO_URL} className={TEXT_LINK_CLASS}>
+        <div className="flex flex-wrap gap-x-5 md:gap-x-6">
+          <Link href={REPO_URL} className={link}>
             GitHub
           </Link>
-          <Link href={CONTRIBUTE_URL} className={TEXT_LINK_CLASS}>
+          <Link href="/about#help" className={link}>
             Contribute
           </Link>
-          <ReportErrorLink className={TEXT_LINK_CLASS} />
+          <ReportErrorLink className={link} />
         </div>
       </div>
     </footer>

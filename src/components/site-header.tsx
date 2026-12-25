@@ -3,21 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { NAV } from '@/lib/site';
+import { CONTAINER_CLASS, NAV } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href);
-  const linkClass = (href: string) =>
-    cn(
-      'flex min-h-11 items-center px-3 text-sm font-medium text-ink hover:bg-navy-tint hover:text-navy-ink',
-      isActive(href) && 'bg-navy-tint text-navy-ink',
-    );
+  const isActive = (href: string) => pathname.startsWith(href);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -42,32 +35,42 @@ export function SiteHeader() {
 
   return (
     <header className="border-rule bg-paper border-b">
-      <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-3 px-[18px] py-2 md:px-6 lg:px-8">
+      <div
+        className={cn(
+          CONTAINER_CLASS,
+          'flex items-center justify-between gap-x-6 py-1 pr-2 md:pr-6 lg:py-2',
+        )}
+      >
         <Link
           href="/"
-          className="font-heading text-ink flex min-h-11 items-center text-lg font-bold tracking-tight"
+          className="font-heading text-ink flex min-h-12 items-center text-xl font-bold tracking-tight lg:min-h-11 lg:text-[21px]"
         >
           Better Bulacan
         </Link>
 
         <button
           type="button"
-          className="text-ink hover:bg-navy-tint inline-flex size-11 items-center justify-center lg:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          className="text-navy min-h-12 px-3 text-[17px] font-semibold lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
+          {open ? 'Close' : 'Menu'}
         </button>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label="Main"
+          className="hidden flex-wrap gap-1 text-[15px] font-medium lg:flex"
+        >
           {NAV.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
-              className={linkClass(href)}
               aria-current={isActive(href) ? 'page' : undefined}
+              className={cn(
+                'text-ink hover:bg-navy-tint flex min-h-11 items-center px-3',
+                isActive(href) && 'bg-navy-tint text-navy-ink',
+              )}
             >
               {label}
             </Link>
@@ -76,22 +79,23 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav
-          id="mobile-nav"
-          aria-label="Main"
-          className="border-rule border-t px-[18px] py-2 lg:hidden"
-        >
-          {NAV.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={cn(linkClass(href), 'w-full')}
-              aria-current={isActive(href) ? 'page' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </Link>
-          ))}
+        <nav id="mobile-nav" aria-label="Main" className="lg:hidden">
+          {[...NAV, { href: '/about#help', label: 'Help build it' }].map(
+            ({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive(href) ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  'border-rule text-navy hover:bg-navy-tint flex min-h-13 items-center border-t px-[18px] text-lg font-semibold md:px-6',
+                  isActive(href) && 'bg-navy-tint text-navy-ink',
+                )}
+              >
+                {label}
+              </Link>
+            ),
+          )}
         </nav>
       )}
     </header>

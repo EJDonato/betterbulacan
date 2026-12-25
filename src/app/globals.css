@@ -48,6 +48,8 @@
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
   --color-rule: var(--rule);
+  --color-rule-2: var(--rule-2);
+  --color-free: var(--free);
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
@@ -76,6 +78,10 @@
   --navy-ink: #08286e;
   --navy-tint: #e8efff;
   --rule: #dbe3ef;
+  /* Borders of inputs and checkboxes, and empty squares. */
+  --rule-2: #6f86ab;
+  /* The "Free" label. */
+  --free: #006939;
   --background: #ffffff;
   --foreground: #0c1b33;
   --card: #ffffff;
@@ -130,8 +136,15 @@
     font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   }
   a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid var(--navy);
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--navy);
     outline-offset: 2px;
+  }
+  /* On navy sections, a navy outline wouldn't show. */
+  .band :focus-visible {
+    outline-color: #fff;
   }
 }

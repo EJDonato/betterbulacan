@@ -1,163 +1,298 @@
 import type { Metadata } from 'next';
+import Form from 'next/form';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Compass, MapPin } from 'lucide-react';
-import { latestUpdates } from '@/lib/data';
-import { formatDate } from '@/lib/format-date';
-import {
-  CONTRIBUTE_URL,
-  DISCORD_URL,
-  REPO_URL,
-  TEXT_LINK_CLASS,
-} from '@/lib/site';
+import { TownPicker } from '@/app/_components/town-picker';
+import { documents, isFree, lgus, services } from '@/lib/data';
+import { JoinBand, PHOTO_CREDITS } from '@/components/join-band';
+import { CONTAINER_CLASS } from '@/lib/site';
+import { cn } from '@/lib/utils';
+import barasoain from '../../public/photos/barasoain.jpg';
 
 export const metadata: Metadata = {
   description:
     'Find Bulacan government services and public information in one simple community site.',
 };
 
-const QUICK_LINKS = [
-  {
-    href: '/services',
-    title: 'Provincial Services',
-    text: "Requirements, fees, and processing time from the Citizen's Charter.",
-  },
-  {
-    href: '/lgus',
-    title: 'Municipalities & Cities',
-    text: 'Find your city or town and its official website.',
-  },
-  {
-    href: '/transparency',
-    title: 'Transparency',
-    text: "Budgets, Citizen's Charters, and other public documents.",
-  },
-  {
-    href: '/hotlines',
-    title: 'Emergency Hotlines',
-    text: 'Rescue, police, fire, and hospital numbers you can tap to call.',
-  },
+// Services shown on Home. An id that's no longer in services.json is skipped.
+const HOME_SERVICES = [
+  'real-property-tax',
+  'rabies-vaccination',
+  'legal-advice',
+  'daily-job-referral',
 ];
+const homeServices = HOME_SERVICES.flatMap((id) =>
+  services.filter((s) => s.id === id),
+);
 
-const heroButton =
-  'inline-flex min-h-12 items-center gap-2 px-5 text-base font-semibold hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+// One row per kind of document and one column per year: a filled square is a document we have.
+const docTypes = Object.entries(
+  Object.groupBy(documents, (d) => d.document_type ?? 'Other'),
+).sort(([, a], [, b]) => (b?.length ?? 0) - (a?.length ?? 0));
+const docYears = [
+  ...new Set(documents.flatMap((d) => (d.year ? [d.year] : []))),
+].sort();
 
-const wrap = 'mx-auto max-w-[1040px] px-[18px] py-10 md:px-6 md:py-12 lg:px-8';
+const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[34px]';
+const textLink =
+  'text-navy hover:text-navy-2 inline-flex min-h-12 items-center font-semibold underline underline-offset-4 md:min-h-11';
 
 export default function HomePage() {
   return (
     <main>
-      <section className="from-navy-2 to-navy-ink flex min-h-[calc(100svh-6rem)] items-center bg-linear-to-br text-white">
-        <div className="mx-auto w-full max-w-[1040px] px-[18px] py-12 md:px-6 lg:px-8">
-          <p className="text-sm font-bold tracking-[0.12em] uppercase md:text-base">
-            Built by Bulakeños, for Bulakeños
-          </p>
-          <h1 className="font-heading mt-5 text-[clamp(2.25rem,6vw,4rem)] leading-[1.05] font-bold tracking-tight break-words">
-            Find Bulacan government information in one place.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed md:text-xl">
-            Better Bulacan is a community project that gathers provincial
-            services, city and town links, and public documents. We are not an
-            official government website.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/services"
-              className={`${heroButton} text-navy-ink bg-white`}
-            >
-              <Compass aria-hidden="true" className="size-5" />
-              Browse Provincial Services
-            </Link>
-            <Link
-              href="/lgus"
-              className={`${heroButton} border-2 border-white text-white`}
-            >
-              <MapPin aria-hidden="true" className="size-5" />
-              Find your city or town
-            </Link>
+      {/* Hero: the photo fades to white only at its bottom edge. */}
+      <section className="band bg-navy-ink relative overflow-hidden text-white">
+        <Image
+          src={barasoain}
+          alt="Barasoain Church in Malolos, its stone facade and bell tower under a blue sky"
+          fill
+          preload
+          sizes="100vw"
+          placeholder="blur"
+          className="object-cover object-[45%_50%] md:object-[50%_40%]"
+        />
+        <div className="bg-navy-ink/66 absolute inset-0" />
+        <div className="absolute inset-x-0 bottom-0 h-[90px] bg-linear-to-b from-white/0 via-white/52 to-white md:h-[210px]" />
+        <div
+          className={cn(
+            CONTAINER_CLASS,
+            'relative flex items-center pt-8 pb-[104px] md:min-h-[860px] md:pt-16 md:pb-[220px]',
+          )}
+        >
+          <div className="flex max-w-[620px] min-w-0 flex-col gap-3 md:gap-6">
+            <h1 className="text-[clamp(2.3rem,5vw,4.25rem)] leading-[1.03] font-bold tracking-[-0.03em] text-balance">
+              Find Bulacan government information in one place.
+            </h1>
+            <p className="text-[17px] leading-normal md:max-w-[32em] md:text-xl">
+              Provincial services, all {lgus.length} cities and towns, and
+              public documents, gathered by volunteers from official sources.
+            </p>
+            {/* Goes to Services with the words already in its search box. */}
+            <Form action="/services" className="mt-1.5 flex flex-col gap-1.5">
+              <label htmlFor="q" className="text-base font-semibold">
+                What do you need?
+              </label>
+              <div className="flex border-2 border-white bg-white">
+                <input
+                  id="q"
+                  name="q"
+                  type="search"
+                  placeholder="Amilyar, rabis, tax clearance"
+                  className="text-ink placeholder:text-ink-2 h-[52px] min-w-0 flex-1 bg-white px-3.5 text-[17px] font-medium md:h-14 md:px-5 md:text-lg"
+                />
+                <button
+                  type="submit"
+                  className="bg-navy-ink px-[18px] font-semibold text-white hover:opacity-90 md:px-7"
+                >
+                  Search
+                </button>
+              </div>
+            </Form>
           </div>
         </div>
       </section>
 
-      <section className={wrap} aria-labelledby="start">
-        <h2 id="start" className="text-ink text-2xl font-semibold">
-          Where do you want to start?
+      {/* Phones get a town picker here. Wider screens show every town further down. */}
+      <section className={cn(CONTAINER_CLASS, 'pt-3.5 pb-6 md:hidden')}>
+        <h2 className="mb-2.5 text-2xl leading-tight font-bold tracking-tight">
+          Your city or town
         </h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
-          {QUICK_LINKS.map(({ href, title, text }) => (
-            <li key={href}>
+        <TownPicker towns={lgus.map(({ id, name }) => ({ id, name }))} />
+      </section>
+
+      <section
+        aria-labelledby="services"
+        className={cn(
+          CONTAINER_CLASS,
+          'flex flex-wrap gap-x-16 gap-y-3 md:gap-y-8 md:py-[72px]',
+        )}
+      >
+        <div className="flex flex-[1_1_280px] flex-col gap-3">
+          <h2 id="services" className={h2}>
+            Help you can ask the Province for
+          </h2>
+          <p className="text-ink-2 hidden md:block">
+            Each guide lists what to bring, the fee and the steps, copied from
+            the 2026 Citizen&apos;s Charter.
+          </p>
+          <p className="hidden md:block">
+            <Link href="/services" className={textLink}>
+              Browse all provincial services
+            </Link>
+          </p>
+        </div>
+        <ul className="border-ink -mx-[18px] min-w-0 flex-[2_1_600px] border-t-2 md:mx-0">
+          {homeServices.map((s) => (
+            <li key={s.id}>
               <Link
-                href={href}
-                className="border-rule hover:border-navy hover:bg-navy-tint focus-visible:outline-navy group flex h-full min-h-11 flex-col border p-5 focus-visible:outline-2"
+                href={`/services/${s.id}`}
+                className="border-rule text-ink hover:bg-navy-tint flex min-h-16 items-center justify-between gap-x-3.5 border-b px-[18px] py-2.5 md:flex-wrap md:items-baseline md:gap-x-6 md:gap-y-1 md:px-3 md:py-5"
               >
-                <span className="text-ink text-xl font-semibold">{title}</span>
-                <span className="text-ink-2 mt-2 flex-1">{text}</span>
-                <span className="text-navy mt-4 font-semibold">
-                  Open <span aria-hidden="true">→</span>
+                <span className="flex min-w-0 flex-col md:flex-[1_1_320px]">
+                  <span
+                    lang="fil"
+                    className="font-heading text-navy text-lg leading-snug font-semibold md:text-[21px]"
+                  >
+                    {s.name}
+                  </span>
+                  {/* Phones show the time here, where wider screens show the office. */}
+                  <span className="text-ink-2 text-[15px] md:text-base">
+                    <span className="hidden md:inline">{s.office}</span>
+                    <span lang="fil" className="md:hidden">
+                      {s.processing_time}
+                    </span>
+                  </span>
+                </span>
+                <span className="flex shrink-0 gap-6 text-[15px] md:text-base">
+                  {s.processing_time ? (
+                    <span lang="fil" className="hidden font-medium md:inline">
+                      {s.processing_time}
+                    </span>
+                  ) : null}
+                  {isFree(s.fees) ? (
+                    <span className="text-free font-semibold md:w-[60px]">
+                      Free
+                    </span>
+                  ) : null}
                 </span>
               </Link>
             </li>
           ))}
         </ul>
+        <p className="pb-5 md:hidden">
+          <Link href="/services" className={textLink}>
+            Browse all {services.length} provincial services
+          </Link>
+        </p>
       </section>
 
-      <section className={`${wrap} pt-0 md:pt-0`} aria-labelledby="updates">
-        <h2 id="updates" className="text-ink text-2xl font-semibold">
-          Latest updates
-        </h2>
-        <ul className="border-rule mt-4 border-t">
-          {latestUpdates(5).map(({ href, title, detail, label, date }) => (
-            <li key={href} className="border-rule border-b py-3">
-              <Link href={href} className={TEXT_LINK_CLASS}>
-                {title}
+      <section
+        aria-labelledby="documents"
+        className="border-rule bg-paper-2 border-y"
+      >
+        <div
+          className={cn(
+            CONTAINER_CLASS,
+            'flex flex-wrap items-center gap-x-16 gap-y-3.5 py-[26px] md:gap-y-10 md:py-[71px]',
+          )}
+        >
+          <div className="flex flex-[1_1_400px] flex-col gap-2 md:gap-3">
+            <h2 id="documents" className={h2}>
+              {documents.length} public documents of the Province, collected so
+              far
+            </h2>
+            <p className="text-ink-2 max-w-[34em] text-base md:text-[17px]">
+              Each filled square is a document a volunteer found on an official
+              page. Tap one to open it. Empty squares are years we haven&apos;t
+              found yet.
+            </p>
+            <p className="hidden md:block">
+              <Link href="/transparency" className={textLink}>
+                Browse all documents
               </Link>
-              <p className="text-ink-2 text-sm">
-                {detail} · {label} {formatDate(date)}
-              </p>
+            </p>
+          </div>
+          <div className="min-w-0 flex-[1_1_520px]">
+            <table className="w-full table-fixed border-separate border-spacing-[5px] md:border-spacing-2">
+              <caption className="sr-only">
+                Documents collected, by kind and year
+              </caption>
+              <thead>
+                <tr>
+                  <td className="w-[38%]" />
+                  {docYears.map((y) => (
+                    <th
+                      key={y}
+                      scope="col"
+                      className="text-left font-mono text-sm font-medium"
+                    >
+                      {y}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {docTypes.map(([type, docs]) => (
+                  <tr key={type}>
+                    <th
+                      scope="row"
+                      className="pr-2 text-left text-sm leading-tight font-medium md:text-[15px]"
+                    >
+                      {type}
+                    </th>
+                    {docYears.map((y) => {
+                      const doc = docs?.find((d) => d.year === y);
+                      return (
+                        <td key={y} className="h-11 p-0">
+                          {doc ? (
+                            <a
+                              href={doc.url}
+                              rel="noreferrer"
+                              className="bg-navy-2 hover:bg-navy-ink block h-full"
+                            >
+                              <span className="sr-only">
+                                {type} {y}
+                              </span>
+                            </a>
+                          ) : (
+                            <span className="border-rule-2 block h-full border-2 bg-white">
+                              <span className="sr-only">Not found yet</span>
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div
+              aria-hidden="true"
+              className="flex gap-6 pt-2 text-[15px] md:pl-[38%]"
+            >
+              <span className="flex items-center gap-2">
+                <span className="bg-navy-2 size-4" />
+                Collected
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="border-rule-2 size-4 border-2 bg-white" />
+                Not found yet
+              </span>
+            </div>
+            <p className="md:hidden">
+              <Link href="/transparency" className={textLink}>
+                Browse all documents
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="towns"
+        className={cn(
+          CONTAINER_CLASS,
+          'hidden flex-col gap-6 py-[72px] md:flex',
+        )}
+      >
+        <h2 id="towns" className={h2}>
+          Go straight to your city or town
+        </h2>
+        <ul className="border-ink grid grid-cols-[repeat(auto-fit,minmax(min(190px,100%),1fr))] border-t-2">
+          {lgus.map(({ id, name }) => (
+            <li key={id}>
+              <Link
+                href={`/lgus/${id}`}
+                className="border-rule text-navy hover:bg-navy-tint hover:text-navy-ink flex h-full min-h-13 items-center border-b px-3 py-1 leading-snug font-semibold"
+              >
+                {name}
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section
-        className="border-rule bg-paper-2 border-y"
-        aria-labelledby="about"
-      >
-        <div className={wrap}>
-          <h2 id="about" className="text-ink text-2xl font-semibold">
-            Where the information comes from
-          </h2>
-          <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
-            Volunteers copy details from official sources and show the link and
-            the date they last checked it. Spotted a mistake? Every page has a
-            &ldquo;Report an error&rdquo; link.{' '}
-            <Link href="/about" className={TEXT_LINK_CLASS}>
-              Read more about the project
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      <section className={wrap} aria-labelledby="help">
-        <h2 id="help" className="text-ink text-2xl font-semibold">
-          Help build it
-        </h2>
-        <p className="text-ink-2 mt-3 max-w-2xl text-[17px]">
-          You don&apos;t need to code. Checking a link or copying a figure from
-          an official document helps too.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-6">
-          <Link href={CONTRIBUTE_URL} className={TEXT_LINK_CLASS}>
-            How to contribute
-          </Link>
-          <Link href={REPO_URL} className={TEXT_LINK_CLASS}>
-            GitHub
-          </Link>
-          <Link href={DISCORD_URL} className={TEXT_LINK_CLASS}>
-            Discord
-          </Link>
-        </div>
-      </section>
+      <JoinBand credits={[PHOTO_CREDITS.barasoain, PHOTO_CREDITS.angat]} />
     </main>
   );
 }
