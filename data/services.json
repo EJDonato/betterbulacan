@@ -1,20 +1,306 @@
 [
   {
-    "id": "example-service",
-    "name": "Example service (not real data)",
-    "category": "Example category",
+    "id": "certified-copy-tax-declaration",
+    "name": "Pagbibigay ng Sertipikadong Kopya ng OHA Deklarasyon (Certified Copy of Tax Declaration)",
+    "category": "Property and taxes",
     "requirements": [
-      "First requirement, as written in the source",
-      "Second requirement"
+      "Kahit alin sa mga sumusunod:",
+      "Tax Declaration",
+      "Pangalan Ng May-Ari",
+      "Bilang Ng Titulo",
+      "Lot Number",
+      "Resibo Ng Buwis",
+      "Sakaling hindi ang may-ari ang kukuha, kailangan mag prisinta ng mga sumusunod:",
+      "Sulat Awtorisasyon (Sulat na nagbibigay ng pahintulot ng may-ari na kumuha ng kanyang OHA Deklarasyon)",
+      "Photocopy ng kard ng pagkakakilanlan (Identification Card) ng nagbigay at binigyan ng pahintulot"
     ],
-    "steps": ["First step, as written in the source", "Second step"],
-    "fees": "As written in the source, for example: PHP 100.00",
-    "processing_time": "As written in the source, for example: 3 working days",
-    "office": "Office that handles it",
-    "contact": "Phone, email or address",
-    "notes": "",
-    "source_url": "https://example.com/citizens-charter.pdf",
-    "source_page": "12",
-    "last_checked": "2026-12-21"
+    "steps": [
+      "Makipag-ugnay sa Officer of the Day. Ibigay ang datos na kinakailangan.",
+      "Magbayad sa Cashier."
+    ],
+    "fees": "PHP 100 / Tax Declaration",
+    "processing_time": "11 minuto",
+    "office": "Provincial Assessor's Office",
+    "contact": "1st Floor, Provincial Capitol Building, City of Malolos, Bulacan. Email: assessor@bulacan.gov.ph. Phone: +63(44) 791-8116 / 8117",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to pages 58-59.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "56-57",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "certified-copy-tax-map",
+    "name": "Pagbibigay ng Sertipikadong Kopya ng Mapa (Certified Copy of Tax Maps)",
+    "category": "Property and taxes",
+    "requirements": [
+      "Kahit alin sa mga sumusunod:",
+      "Titulo",
+      "Tax Declaration",
+      "Sketch o Approved Plan"
+    ],
+    "steps": [
+      "Makipag-ugnay sa Officer of the Day at idulog ang kahilingan.",
+      "Magbayad sa Cashier at Ibalik ang resibo sa Officer of the Day"
+    ],
+    "fees": "PHP 100 / map sheet",
+    "processing_time": "1 oras at 9 minuto",
+    "office": "Provincial Assessor's Office",
+    "contact": "1st Floor, Provincial Capitol Building, City of Malolos, Bulacan. Email: assessor@bulacan.gov.ph. Phone: +63(44) 791-8116 / 8117",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to pages 59-60.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "57-58",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "list-of-property-holdings",
+    "name": "Pagbibigay ng Talaan ng mga Pag-aari (List of Property Holdings)",
+    "category": "Property and taxes",
+    "requirements": [
+      "Kumpletong Pangalan ng May-ari",
+      "Sakaling hindi ang may-ari ang kukuha, kailangan mag prisinta ng mga sumusunod:",
+      "Sulat Awtorisasyon (Sulat na nagbibigay ng pahintulot ng may-ari na kumuha ng kanyang OHA Deklarasyon)",
+      "Photocopy ng kard ng pagkakakilanlan (Identification Card) ng nagbigay at binigyan ng pahintulot"
+    ],
+    "steps": [
+      "Makipag-ugnay sa Officer of the Day at idulog ang kahilingan.",
+      "Sagutan ang form at ibalik sa Officer of the Day.",
+      "Magbayad sa Cashier at ibalik ang resibo sa Officer of the Day"
+    ],
+    "fees": "PHP 50 / pangalan",
+    "processing_time": "1 oras at 5 minuto",
+    "office": "Provincial Assessor's Office",
+    "contact": "1st Floor, Provincial Capitol Building, City of Malolos, Bulacan. Email: assessor@bulacan.gov.ph. Phone: +63(44) 791-8116 / 8117",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to pages 60-61.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "58-59",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "tax-on-transfer-of-real-property",
+    "name": "Pagbabayad ng Tax on Transfer of Real Property",
+    "category": "Property and taxes",
+    "requirements": [
+      "Orihinal na kopya at tig-dalawang photocopy ng mga sumusunod:",
+      "Titulo ng lupa",
+      "Oha deklarasyon (tax declaration) ng lupa at bahay",
+      "Dokumento ng paglilipat",
+      "Resibo ng buwis ng lupa at bahay para sa kasalukuyang taon",
+      "Certificate of No Improvement",
+      "Death Certificate, kapag ang paglilipat ay sa pamamagitan ng manahan",
+      "Special Power of Attorney na nagpapahintulot na maglakad sa pagpapalipat kung ang magbabayad ay hindi ang naglipat o pinaglipatan"
+    ],
+    "steps": [
+      "Kumuha ng numero (queuing system) sa Revenue Operations Division (ROD).",
+      "Kapag tinawag na ang numero, ipakita ang mga kailangang dokumento sa nakatalagang kawani.",
+      "Magpunta sa Cash Division at bayaran ang tamang buwis at kunin ang Official Receipt.",
+      "Bumalik sa ROD at ipakita ang resibo."
+    ],
+    "fees": "55% of 1% ng halaga ng bilihan o ng market value, alinman ang mas mataas",
+    "processing_time": "18 minuto",
+    "office": "Panlalawigang Tanggapan ng Ingat-Yaman",
+    "contact": "1st Floor, Provincial Capitol Building, City of Malolos, Bulacan. Email: pto@bulacan.gov.ph. Phone: +63(44) 7918112/8113/8114/8115",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to pages 75-76.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "73-74",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "real-property-tax",
+    "name": "Pagbabayad ng Real Property Tax (Amilyar)",
+    "category": "Property and taxes",
+    "requirements": [
+      "Oha deklarasyon (Tax Declaration) ng ari-arian",
+      "Pinakahuling resibo ng buwis na binayaran",
+      "Special Power of Attorney (SPA) kung ang magbabayad ay hindi ang may-ari ng ari-arian"
+    ],
+    "steps": [
+      "Kumuha ng numero (queuing system) sa ROD.",
+      "Kapag tinawag na ang numero, ipakita ang mga kailangang dokumento sa nakatalagang kawani.",
+      "Magpunta sa Cash Division, bayaran ang tamang buwis at kunin ang Official Receipt.",
+      "Bumalik sa ROD at ipakita ang resibo."
+    ],
+    "fees": "1% ng Assessed Value ng lupa – Basic Real Property Tax; 1% ng Assessed Value ng lupa – Special Education Fund",
+    "processing_time": "15 minuto",
+    "office": "Panlalawigang Tanggapan ng Ingat-Yaman",
+    "contact": "1st Floor, Provincial Capitol Building, City of Malolos, Bulacan. Email: pto@bulacan.gov.ph. Phone: +63(44) 7918112/8113/8114/8115",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to pages 76-77.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "74-75",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "tax-clearance",
+    "name": "Pagkuha ng Tax Clearance",
+    "category": "Property and taxes",
+    "requirements": [
+      "Pinakahuling resibo ng buwis na binayaran",
+      "Special Power of Attorney (SPA) kung ang magbabayad ay hindi ang may-ari ng ari-arian"
+    ],
+    "steps": [
+      "Kumuha ng numero (queuing system) sa ROD.",
+      "Kapag tinawag na ang numero, ipakita ang mga kailangang dokumento sa nakatalagang kawani.",
+      "Magpunta sa Cash Division at magbayad.",
+      "Bumalik sa ROD at ipakita ang resibo."
+    ],
+    "fees": "PHP 100 bawat orihinal na Tax Clearance; PHP 10 bawat kopya",
+    "processing_time": "14 minuto",
+    "office": "Panlalawigang Tanggapan ng Ingat-Yaman",
+    "contact": "1st Floor, Provincial Capitol Building, City of Malolos, Bulacan. Email: pto@bulacan.gov.ph. Phone: +63(44) 7918112/8113/8114/8115",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to pages 79-80.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "77-78",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "rabies-vaccination",
+    "name": "Bakunasyon para sa Rabis",
+    "category": "Animals",
+    "requirements": [],
+    "steps": [
+      "Punan ang hinihinging detalye sa request form",
+      "Maayos na hawakan ang alagang aso/pusa",
+      "Hintayin ang kawani habang inihahanda ang bakuna",
+      "Maayos na hawakan ang alagang aso/pusa",
+      "Lumagda sa logbook"
+    ],
+    "fees": "Wala",
+    "processing_time": "5 minuto",
+    "office": "Provincial Veterinary Office",
+    "contact": "Antonio S. Bautista Provincial Capitol Compound, City of Malolos, Bulacan. Email: pvo@bulacan.gov.ph. Phone: +63(44) 791-8166",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to page 82.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "80",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "spay-neuter-dog-cat",
+    "name": "Pagkakapon ng Alagang Aso / Pusa",
+    "category": "Animals",
+    "requirements": [],
+    "steps": [
+      "Punan ang hinihinging detalye sa request form",
+      "Maayos na hawakan ang alagang aso/pusa",
+      "Maayos na hawakan ang alagang aso/pusa",
+      "Intayin matapos ang operasyon",
+      "Intayin na maka-recover ang alaga sa epekto ng pampatulog",
+      "Lumagda sa logbook"
+    ],
+    "fees": "Wala",
+    "processing_time": "55 minuto",
+    "office": "Provincial Veterinary Office",
+    "contact": "Antonio S. Bautista Provincial Capitol Compound, City of Malolos, Bulacan. Email: pvo@bulacan.gov.ph. Phone: +63(44) 791-8166",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to page 83.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "81",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "animal-treatment",
+    "name": "Pagpapagamot ng Alagang Hayop",
+    "category": "Animals",
+    "requirements": [],
+    "steps": [
+      "Punan ang hinihinging detalye sa request form",
+      "Ilahad ang problema ng kanilang alaga",
+      "Maayos na hawakan ang alagang hayop",
+      "Maayos na hawakan ang alagang hayop",
+      "Makinig sa mga paraan upang ipagpatuloy ang paggagamot",
+      "Lumagda sa logbook"
+    ],
+    "fees": "Wala",
+    "processing_time": "8 minuto",
+    "office": "Provincial Veterinary Office",
+    "contact": "Antonio S. Bautista Provincial Capitol Compound, City of Malolos, Bulacan. Email: pvo@bulacan.gov.ph. Phone: +63(44) 791-8166",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to page 84.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "82",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "animal-shipping-permit",
+    "name": "Pagbibigay ng Shipping Permit",
+    "category": "Animals",
+    "requirements": [
+      "Veterinary Health Certificate;",
+      "Farm accreditation; at",
+      "Buod ng nagamit nang Shipping Permit"
+    ],
+    "steps": [
+      "Punan ang hinihinging detalye sa request form",
+      "Isumite ang buod ng nagamit nang Shipping Permit at farm accreditation",
+      "Isumite ang kailangang Shipping Permit",
+      "Intayin matapos na malagdaan ng kinauukulan ang Shipping Permit",
+      "Lumagda sa logbook"
+    ],
+    "fees": "Wala",
+    "processing_time": "5 minuto",
+    "office": "Provincial Veterinary Office",
+    "contact": "Antonio S. Bautista Provincial Capitol Compound, City of Malolos, Bulacan. Email: pvo@bulacan.gov.ph. Phone: +63(44) 791-8166",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to page 85.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "83",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "legal-advice",
+    "name": "Pagbibigay ng Payong Ligal (Legal Advice)",
+    "category": "Legal help",
+    "requirements": [
+      "Mga dokumentong may kinalaman sa kaso o suliraning inilalapit"
+    ],
+    "steps": [
+      "Makipag-ugnayan sa tanggapan hinggil sa kinakailangan na payong ligal",
+      "Sagutan ang legal advice form na ibinigay ng kawani",
+      "Ibigay ang legal advice form sa kawani na pinag-endorsohan at ilahad ang mga pangyayari at/o ipakita ang mga dokumento na may kinalaman sa suliraning inilalapit"
+    ],
+    "fees": "Wala",
+    "processing_time": "28 minuto",
+    "office": "Provincial Legal Office",
+    "contact": "2nd Floor, Provincial Capitol Building, City of Malolos, Bulacan. Email: plo@bulacan.gov.ph. Phone: +63(44) 791-8155 / 8156",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to page 70.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "68",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "daily-job-referral",
+    "name": "Wage Employment Facilitation – Daily Job Referral",
+    "category": "Jobs",
+    "requirements": [
+      "Resumé",
+      "Barangay Certification for First-Time Jobseekers"
+    ],
+    "steps": [
+      "Wage Employment Facilitation – Daily Job Referral",
+      "Sagutan ang Public Employment Service Office (PESO) Employment Information System Form",
+      "Pumili ng trabaho sa job vacancies post."
+    ],
+    "fees": "Wala",
+    "processing_time": "15 minuto",
+    "office": "Provincial Public Employment Service Office",
+    "contact": "Gat Blas Ople Building, Antonio S. Bautista Provincial Capitol Compound, City of Malolos, Bulacan. Email: ppeso@bulacan.gov.ph. Phone: +63(44) 764-1268",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to page 149.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "147",
+    "last_checked": "2026-12-23"
+  },
+  {
+    "id": "library-card",
+    "name": "Pag-isyu ng Library Card para sa Aklatan",
+    "category": "Library",
+    "requirements": ["Payment Slip, Library Card Application Form"],
+    "steps": [
+      "Kumuha ng payment slip",
+      "Ibigay ang payment slip sa Cash Division ng Provincial Treasurer's Office (PTO). Magbayad ng kaukulang library card fee.",
+      "Ipakita ang Official Receipt, at sagutan ang library card application form sa aklatan.",
+      "Tanggapin ang Library Card"
+    ],
+    "fees": "Library Card: PHP 50 - bago; PHP 30 - renewal",
+    "processing_time": "4 minuto",
+    "office": "Panlalawigang Tanggapan ng Kasaysayan, Sining, Kultura, at Turismo",
+    "contact": "Antonio S. Bautista Provincial Capitol Compound, City of Malolos, Bulacan. Email: phacto@bulacan.gov.ph. Phone: +63(44) 791-8153",
+    "notes": "Page numbers are the ones printed in the charter. In a PDF viewer, go to page 105.",
+    "source_url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/CitizensCharterHandbook2026_1stEdition.pdf",
+    "source_page": "103",
+    "last_checked": "2026-12-23"
   }
 ]
