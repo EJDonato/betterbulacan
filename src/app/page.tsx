@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Compass, MapPin } from 'lucide-react';
+import { latestUpdates } from '@/lib/data';
+import { formatDate } from '@/lib/format-date';
 import {
   CONTRIBUTE_URL,
   DISCORD_URL,
@@ -88,6 +90,24 @@ export default function HomePage() {
                   Open <span aria-hidden="true">→</span>
                 </span>
               </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={`${wrap} pt-0 md:pt-0`} aria-labelledby="updates">
+        <h2 id="updates" className="text-ink text-2xl font-semibold">
+          Latest updates
+        </h2>
+        <ul className="border-rule mt-4 border-t">
+          {latestUpdates(5).map(({ href, title, detail, label, date }) => (
+            <li key={href} className="border-rule border-b py-3">
+              <Link href={href} className={TEXT_LINK_CLASS}>
+                {title}
+              </Link>
+              <p className="text-ink-2 text-sm">
+                {detail} · {label} {formatDate(date)}
+              </p>
             </li>
           ))}
         </ul>
