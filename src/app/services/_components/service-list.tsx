@@ -35,7 +35,7 @@ export function ServiceSearch() {
         value={query}
         onChange={(e) => setUrlParam('q', e.target.value)}
         placeholder="Try: buwis, aso, trabaho"
-        className="text-ink placeholder:text-ink-2 h-[52px] w-full bg-white px-3.5 text-[17px] font-medium md:px-4 md:text-lg"
+        className="text-ink placeholder:text-ink-2 h-[52px] w-full bg-white px-3.5 text-[1.0625rem] font-medium md:px-4 md:text-lg"
       />
     </>
   );
@@ -55,7 +55,7 @@ export function ServiceList({ groups }: { groups: ServiceGroup[] }) {
       </p>
       {shown.length === 0 ? (
         <div className="border-rule-2 border p-5 md:p-7">
-          <h2 className="text-[21px] leading-tight font-semibold">
+          <h2 className="text-[1.3125rem] leading-tight font-semibold">
             No service matches that word
           </h2>
           <p lang="fil" className="text-ink-2 mt-2">
@@ -66,7 +66,7 @@ export function ServiceList({ groups }: { groups: ServiceGroup[] }) {
       {shown.map((g) => (
         <section key={g.id} id={g.id} className="scroll-mt-4">
           <div className="border-ink -mx-[18px] flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 px-[18px] pb-2 md:mx-0 md:px-0 md:pb-3">
-            <h2 className="text-[22px] leading-tight font-bold tracking-tight md:text-[28px]">
+            <h2 className="text-[1.375rem] leading-tight font-bold tracking-tight md:text-[1.75rem]">
               {g.name}
             </h2>
             <p className="text-ink-2 text-base">{g.offices}</p>
@@ -76,16 +76,16 @@ export function ServiceList({ groups }: { groups: ServiceGroup[] }) {
               <li key={s.id}>
                 <Link
                   href={`/services/${s.id}`}
-                  className="border-rule text-ink hover:bg-navy-tint flex h-full min-h-15 items-center justify-between gap-4 border-b px-[18px] py-2 md:items-baseline md:px-2 md:py-3.5"
+                  className="border-rule text-ink hover:bg-navy-tint active:bg-navy-tint flex h-full min-h-15 items-center justify-between gap-4 border-b px-[18px] py-2 md:items-baseline md:px-2 md:py-3.5"
                 >
                   <span className="flex min-w-0 flex-col">
                     <span
                       lang="fil"
-                      className="text-navy text-[17px] leading-snug font-semibold md:text-lg"
+                      className="text-navy text-[1.0625rem] leading-snug font-semibold md:text-lg"
                     >
                       {s.name}
                     </span>
-                    <span className="text-ink-2 text-[15px]">
+                    <span className="text-ink-2 text-[0.9375rem]">
                       <span lang="fil">{s.time}</span>
                       {s.free ? (
                         <span className="text-free font-semibold">

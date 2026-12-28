@@ -34,7 +34,7 @@ function HotlineCard({ hotline: h }: { hotline: Hotline }) {
             <a
               href={telHref(n)}
               aria-label={`Call ${h.name}, ${n}`}
-              className="border-navy text-navy hover:bg-navy-tint focus-visible:outline-navy inline-flex min-h-11 items-center gap-2 border px-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="border-navy text-navy hover:bg-navy-tint active:bg-navy-tint focus-visible:outline-navy inline-flex min-h-11 items-center gap-2 border px-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <Phone aria-hidden="true" className="size-4" />
               {n}
@@ -63,7 +63,7 @@ export default function HotlinesPage() {
       >
         <a
           href="tel:911"
-          className="bg-navy-ink focus-visible:outline-navy flex min-h-16 items-center gap-4 p-5 text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="bg-navy-ink focus-visible:outline-navy flex min-h-16 items-center gap-4 p-5 text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:opacity-90"
         >
           <Phone aria-hidden="true" className="size-8 shrink-0" />
           <span>

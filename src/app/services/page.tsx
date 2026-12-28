@@ -73,7 +73,7 @@ export default function ServicesPage() {
               <li key={g.id}>
                 <a
                   href={`#${g.id}`}
-                  className="border-rule-2 lg:border-rule hover:bg-navy-tint flex min-h-11 items-center justify-between gap-3 border px-3 font-semibold lg:min-h-12 lg:border-0 lg:border-b lg:px-2"
+                  className="border-rule-2 lg:border-rule hover:bg-navy-tint active:bg-navy-tint flex min-h-11 items-center justify-between gap-3 border px-3 font-semibold lg:min-h-12 lg:border-0 lg:border-b lg:px-2"
                 >
                   <span>{g.name}</span>
                   <span className="text-ink-2 font-medium">
@@ -90,7 +90,7 @@ export default function ServicesPage() {
         </div>
 
         <aside className="border-rule bg-paper-2 -mx-[18px] -mb-6 border-t px-[18px] pt-[22px] pb-3 md:-mx-6 md:px-6 lg:mx-0 lg:mb-0 lg:border-0 lg:bg-transparent lg:p-0">
-          <h2 className="text-xl font-bold tracking-tight lg:text-[19px] lg:font-semibold">
+          <h2 className="text-xl font-bold tracking-tight lg:text-[1.1875rem] lg:font-semibold">
             Where this list comes from
           </h2>
           {fromCharter ? (
@@ -103,7 +103,7 @@ export default function ServicesPage() {
             />
           ) : null}
           {lastChecked ? (
-            <p className="pb-3 font-mono text-[13px] leading-relaxed font-medium uppercase md:text-sm">
+            <p className="pb-3 font-mono text-[0.8125rem] leading-relaxed font-medium uppercase md:text-sm">
               Page numbers are the ones printed in the Charter. Last checked{' '}
               {formatDate(lastChecked)}
             </p>

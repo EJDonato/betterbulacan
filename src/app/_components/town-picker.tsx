@@ -23,7 +23,7 @@ export function TownPicker({ towns }: { towns: Pick<Lgu, 'id' | 'name'>[] }) {
         <select
           id="town"
           name="town"
-          className="border-ink text-ink h-[54px] min-w-0 flex-1 border-2 bg-white px-3 text-[17px] font-semibold"
+          className="border-ink text-ink h-[54px] min-w-0 flex-1 border-2 bg-white px-3 text-[1.0625rem] font-semibold"
         >
           {towns.map(({ id, name }) => (
             <option key={id} value={id}>
@@ -33,9 +33,9 @@ export function TownPicker({ towns }: { towns: Pick<Lgu, 'id' | 'name'>[] }) {
         </select>
         <button
           type="submit"
-          className="bg-navy hover:bg-navy-2 px-[22px] font-semibold text-white"
+          className="bg-navy hover:bg-navy-2 active:bg-navy-2 px-[22px] font-semibold text-white"
         >
-          Go
+          Open town page
         </button>
       </div>
     </form>

@@ -51,7 +51,7 @@ export default function TransparencyPage() {
               <li key={year}>
                 <a
                   href={`#year-${year}`}
-                  className="border-rule-2 hover:bg-navy-tint flex min-h-11 items-center border px-3.5 font-semibold"
+                  className="border-rule-2 hover:bg-navy-tint active:bg-navy-tint flex min-h-11 items-center border px-3.5 font-semibold"
                 >
                   {year}
                 </a>
@@ -69,7 +69,7 @@ export default function TransparencyPage() {
           >
             <h2
               id={`h-${year}`}
-              className="border-ink border-b-2 pb-2 text-2xl leading-tight font-bold tracking-tight md:text-[28px]"
+              className="border-ink border-b-2 pb-2 text-2xl leading-tight font-bold tracking-tight md:text-[1.75rem]"
             >
               {year}
             </h2>
@@ -100,9 +100,9 @@ export default function TransparencyPage() {
                     <a
                       href={d.url}
                       rel="noreferrer"
-                      className="border-rule-2 text-ink hover:bg-navy-tint flex w-full flex-col gap-0.5 border px-[18px] py-3.5"
+                      className="border-rule-2 text-ink hover:bg-navy-tint active:bg-navy-tint flex w-full flex-col gap-0.5 border px-[18px] py-3.5"
                     >
-                      <span className="font-heading text-navy text-[21px] leading-tight font-bold tracking-tight">
+                      <span className="font-heading text-navy text-[1.3125rem] leading-tight font-bold tracking-tight">
                         {d.document_type ?? d.title}
                         {d.year ? ` ${d.year}` : ''}
                       </span>
@@ -121,7 +121,7 @@ export default function TransparencyPage() {
         ))}
 
         <div className="border-rule flex flex-wrap items-center justify-between gap-x-6 border-t pt-3.5">
-          <p className="font-mono text-[13px] leading-relaxed font-medium uppercase md:text-sm">
+          <p className="font-mono text-[0.8125rem] leading-relaxed font-medium uppercase md:text-sm">
             Source ·{' '}
             {sources.map((url, n) => (
               <span key={url}>

@@ -47,7 +47,7 @@ export function BulacanMap({
               strokeLinejoin="round"
               className={cn(
                 'stroke-white',
-                onPick && 'cursor-pointer hover:opacity-80',
+                onPick && 'cursor-pointer hover:opacity-80 active:opacity-80',
                 town.id === selected
                   ? 'fill-navy-ink'
                   : fills
@@ -64,7 +64,7 @@ export function BulacanMap({
       </svg>
       <div
         aria-hidden="true"
-        className="flex flex-wrap gap-x-5 gap-y-1.5 pt-3 text-[15px]"
+        className="flex flex-wrap gap-x-5 gap-y-1.5 pt-3 text-[0.9375rem]"
       >
         {legend.map(({ label, className }) => (
           <span key={label} className="flex items-center gap-2">

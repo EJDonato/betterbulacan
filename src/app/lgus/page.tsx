@@ -39,7 +39,7 @@ export default function LgusPage() {
       </PageMasthead>
       <TownBrowser towns={towns} />
       <div className={cn(CONTAINER_CLASS, 'pt-6 pb-6 lg:pt-10 lg:pb-10')}>
-        <p className="border-rule border-t pt-3.5 font-mono text-[13px] leading-relaxed font-medium uppercase md:text-sm">
+        <p className="border-rule border-t pt-3.5 font-mono text-[0.8125rem] leading-relaxed font-medium uppercase md:text-sm">
           Source · bulacan.gov.ph, cities and municipalities · Area code 044
           {lastChecked ? ` · Last checked ${formatDate(lastChecked)}` : ''}
         </p>

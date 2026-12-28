@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { ReportErrorLink } from '@/components/report-error-link';
-import { CONTAINER_CLASS, REPO_URL } from '@/lib/site';
+import { BETTERGOV_URL, CONTAINER_CLASS, REPO_URL } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const link = 'flex min-h-11 items-center underline underline-offset-4';
 
 export function SiteFooter() {
   return (
-    <footer className="band bg-navy-ink text-[15px] text-white">
+    <footer className="band bg-navy-ink text-[0.9375rem] text-white">
       <div
         className={cn(
           CONTAINER_CLASS,
@@ -16,7 +16,15 @@ export function SiteFooter() {
       >
         <p>
           Better Bulacan is a community project, not an official government
-          website.
+          website. Built by volunteers of{' '}
+          <a
+            href={BETTERGOV_URL}
+            rel="noreferrer"
+            className="underline underline-offset-4"
+          >
+            BetterGov.ph
+          </a>
+          .
         </p>
         <div className="flex flex-wrap gap-x-5 md:gap-x-6">
           <Link href={REPO_URL} className={link}>

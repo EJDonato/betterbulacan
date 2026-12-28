@@ -25,7 +25,7 @@ export async function generateMetadata({
 }
 
 const h2 =
-  'mb-3 text-2xl leading-tight font-bold tracking-tight md:text-[28px]';
+  'mb-3 text-2xl leading-tight font-bold tracking-tight md:text-[1.75rem]';
 const row = 'border-rule block border-b px-2 py-4 md:py-[18px]';
 
 export default async function LguPage({ params }: PageProps<'/lgus/[id]'>) {
@@ -71,10 +71,10 @@ export default async function LguPage({ params }: PageProps<'/lgus/[id]'>) {
                   <a
                     href={telHref(n)}
                     aria-label={`Call ${h.name}, ${n}`}
-                    className="border-rule-2 text-ink hover:bg-navy-tint flex h-full flex-col gap-0.5 border px-5 py-4"
+                    className="border-rule-2 text-ink hover:bg-navy-tint active:bg-navy-tint flex h-full flex-col gap-0.5 border px-5 py-4"
                   >
                     <span className="text-base font-medium">{h.name}</span>
-                    <span className="font-heading text-navy text-[27px] leading-tight font-bold tracking-tight whitespace-nowrap">
+                    <span className="font-heading text-navy text-[1.6875rem] leading-tight font-bold tracking-tight whitespace-nowrap">
                       {n}
                     </span>
                   </a>
@@ -127,9 +127,12 @@ export default async function LguPage({ params }: PageProps<'/lgus/[id]'>) {
                 <a
                   href={s.href}
                   rel="noreferrer"
-                  className={cn(row, 'text-ink hover:bg-navy-tint')}
+                  className={cn(
+                    row,
+                    'text-ink hover:bg-navy-tint active:bg-navy-tint',
+                  )}
                 >
-                  <span className="text-navy text-[19px] font-semibold">
+                  <span className="text-navy text-[1.1875rem] font-semibold">
                     {s.label}
                   </span>
                   <span className="text-ink-2 block break-words">{s.note}</span>
@@ -157,9 +160,12 @@ export default async function LguPage({ params }: PageProps<'/lgus/[id]'>) {
                   <a
                     href={d.url}
                     rel="noreferrer"
-                    className={cn(row, 'text-ink hover:bg-navy-tint')}
+                    className={cn(
+                      row,
+                      'text-ink hover:bg-navy-tint active:bg-navy-tint',
+                    )}
                   >
-                    <span className="text-navy text-[19px] font-semibold">
+                    <span className="text-navy text-[1.1875rem] font-semibold">
                       {d.title}
                     </span>
                     <span className="text-ink-2 block">
@@ -171,7 +177,7 @@ export default async function LguPage({ params }: PageProps<'/lgus/[id]'>) {
             </ul>
           ) : (
             <div className="border-rule bg-paper-2 flex flex-col items-start gap-3 border p-5 md:p-7">
-              <h3 className="text-[21px] leading-tight font-semibold">
+              <h3 className="text-[1.3125rem] leading-tight font-semibold">
                 Nothing here yet
               </h3>
               <p className="text-ink-2">
@@ -180,7 +186,7 @@ export default async function LguPage({ params }: PageProps<'/lgus/[id]'>) {
               </p>
               <Link
                 href="/about#help"
-                className="bg-navy hover:bg-navy-2 flex min-h-12 items-center px-5 font-semibold text-white"
+                className="bg-navy hover:bg-navy-2 active:bg-navy-2 flex min-h-12 items-center px-5 font-semibold text-white"
               >
                 Add a document
               </Link>
@@ -191,7 +197,7 @@ export default async function LguPage({ params }: PageProps<'/lgus/[id]'>) {
 
       <div className={cn(CONTAINER_CLASS, 'pb-12')}>
         <div className="border-rule flex flex-wrap items-center justify-between gap-x-6 border-t pt-3.5">
-          <p className="font-mono text-[13px] leading-relaxed font-medium uppercase md:text-sm">
+          <p className="font-mono text-[0.8125rem] leading-relaxed font-medium uppercase md:text-sm">
             Source ·{' '}
             <a href={lgu.source_url} rel="noreferrer" className="underline">
               bulacan.gov.ph
