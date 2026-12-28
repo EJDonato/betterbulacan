@@ -41,16 +41,21 @@ export function SiteHeader() {
           'flex items-center justify-between gap-x-6 py-1 pr-2 md:pr-6 lg:py-2',
         )}
       >
-        <Link
-          href="/"
-          className="font-heading text-ink flex min-h-12 items-center text-xl font-bold tracking-tight lg:min-h-11 lg:text-[21px]"
-        >
-          Better Bulacan
-        </Link>
+        <div className="flex items-center gap-2.5">
+          <Link
+            href="/"
+            className="font-heading text-ink flex min-h-12 items-center text-xl font-bold tracking-tight lg:min-h-11 lg:text-[1.3125rem]"
+          >
+            Better Bulacan
+          </Link>
+          <span className="bg-navy-2 px-2 py-0.5 font-mono text-xs font-bold tracking-[0.2em] text-white uppercase">
+            Beta
+          </span>
+        </div>
 
         <button
           type="button"
-          className="text-navy min-h-12 px-3 text-[17px] font-semibold lg:hidden"
+          className="text-navy active:bg-navy-tint min-h-12 px-3 text-[1.0625rem] font-semibold lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen(!open)}
@@ -60,7 +65,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Main"
-          className="hidden flex-wrap gap-1 text-[15px] font-medium lg:flex"
+          className="hidden flex-wrap gap-1 text-[0.9375rem] font-medium lg:flex"
         >
           {NAV.map(({ href, label }) => (
             <Link
@@ -68,7 +73,7 @@ export function SiteHeader() {
               href={href}
               aria-current={isActive(href) ? 'page' : undefined}
               className={cn(
-                'text-ink hover:bg-navy-tint flex min-h-11 items-center px-3',
+                'text-ink hover:bg-navy-tint active:bg-navy-tint flex min-h-11 items-center px-3',
                 isActive(href) && 'bg-navy-tint text-navy-ink',
               )}
             >
@@ -88,7 +93,7 @@ export function SiteHeader() {
                 aria-current={isActive(href) ? 'page' : undefined}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  'border-rule text-navy hover:bg-navy-tint flex min-h-13 items-center border-t px-[18px] text-lg font-semibold md:px-6',
+                  'border-rule text-navy hover:bg-navy-tint active:bg-navy-tint flex min-h-13 items-center border-t px-[18px] text-lg font-semibold md:px-6',
                   isActive(href) && 'bg-navy-tint text-navy-ink',
                 )}
               >

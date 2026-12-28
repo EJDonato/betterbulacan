@@ -69,7 +69,7 @@ const portalsChecked = portals
   .sort()
   .at(-1);
 
-const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[34px]';
+const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[2.125rem]';
 
 export default function AboutPage() {
   return (
@@ -80,7 +80,7 @@ export default function AboutPage() {
       />
 
       <section className={cn(CONTAINER_CLASS, 'py-8 md:py-12')}>
-        <h2 className="text-2xl leading-tight font-bold tracking-tight md:text-[28px]">
+        <h2 className="text-2xl leading-tight font-bold tracking-tight md:text-[1.75rem]">
           How a fact gets on this site
         </h2>
         <ol className="mt-5 grid gap-6 sm:grid-cols-2 md:mt-7 lg:grid-cols-4 lg:gap-8">
@@ -102,7 +102,7 @@ export default function AboutPage() {
             'flex flex-wrap gap-x-16 gap-y-5 py-8 md:py-11',
           )}
         >
-          <h2 className="flex-[1_1_300px] text-2xl leading-tight font-bold tracking-tight md:text-[28px]">
+          <h2 className="flex-[1_1_300px] text-2xl leading-tight font-bold tracking-tight md:text-[1.75rem]">
             What we promise
           </h2>
           <dl className="border-ink flex-[2_1_560px] border-t-2">
@@ -140,7 +140,7 @@ export default function AboutPage() {
           </div>
           <a
             href={DISCORD_URL}
-            className="border-navy text-navy hover:bg-navy-tint flex min-h-12 items-center border-2 px-5 font-semibold"
+            className="border-navy text-navy hover:bg-navy-tint active:bg-navy-tint flex min-h-12 items-center border-2 px-5 font-semibold"
           >
             Join the Discord
           </a>
@@ -153,13 +153,13 @@ export default function AboutPage() {
                 className="border-rule flex flex-wrap items-center gap-x-8 gap-y-2 border-b px-2 py-4"
               >
                 <div className="min-w-0 flex-[1_1_420px]">
-                  <h3 className="text-[19px] font-semibold">{t.title}</h3>
+                  <h3 className="text-[1.1875rem] font-semibold">{t.title}</h3>
                   <p className="text-ink-2">{t.text}</p>
                 </div>
                 <span className="w-32 font-medium">{t.skill}</span>
                 <a
                   href={`${REPO_URL}/issues/${t.issue}`}
-                  className="border-navy text-navy hover:bg-navy-tint flex min-h-12 items-center border-2 px-5 font-semibold"
+                  className="border-navy text-navy hover:bg-navy-tint active:bg-navy-tint flex min-h-12 items-center border-2 px-5 font-semibold"
                 >
                   I&apos;ll do this
                   <span className="sr-only">: {t.title}</span>
@@ -203,7 +203,7 @@ export default function AboutPage() {
                   <a
                     href={l.better_lgu_url ?? undefined}
                     rel="noreferrer"
-                    className="border-rule hover:bg-navy-tint flex flex-wrap justify-between gap-x-4 border-b px-2 py-3.5"
+                    className="border-rule hover:bg-navy-tint active:bg-navy-tint flex flex-wrap justify-between gap-x-4 border-b px-2 py-3.5"
                   >
                     <span className="text-ink font-semibold">{l.name}</span>
                     <span className="text-navy break-all">
@@ -234,7 +234,7 @@ export default function AboutPage() {
 
       <div className={cn(CONTAINER_CLASS, 'py-8')}>
         <div className="border-rule flex flex-wrap items-center justify-between gap-x-6 border-t pt-3.5">
-          <p className="font-mono text-[13px] leading-relaxed font-medium uppercase md:text-sm">
+          <p className="font-mono text-[0.8125rem] leading-relaxed font-medium uppercase md:text-sm">
             Portal links collected by volunteers
             {portalsChecked
               ? ` · Last checked ${formatDate(portalsChecked)}`

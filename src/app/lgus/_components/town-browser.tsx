@@ -36,7 +36,7 @@ function TownDetails({ town }: { town: Town }) {
                 <dd key={n}>
                   <a
                     href={telHref(n)}
-                    className="text-navy flex min-h-11 items-center text-[19px] font-semibold"
+                    className="text-navy flex min-h-11 items-center text-[1.1875rem] font-semibold"
                   >
                     {n}
                   </a>
@@ -69,7 +69,7 @@ function TownDetails({ town }: { town: Town }) {
       </p>
       <Link
         href={`/lgus/${town.id}`}
-        className="bg-navy hover:bg-navy-2 flex min-h-12 items-center justify-center px-5 font-semibold text-white"
+        className="bg-navy hover:bg-navy-2 active:bg-navy-2 flex min-h-12 items-center justify-center px-5 font-semibold text-white"
       >
         Open town page
       </Link>
@@ -93,7 +93,7 @@ export function TownSearch() {
         value={query}
         onChange={(e) => setUrlParam('q', e.target.value)}
         placeholder="Try: San"
-        className="text-ink placeholder:text-ink-2 h-[52px] w-full bg-white px-3.5 text-[17px] font-medium md:px-4 md:text-lg"
+        className="text-ink placeholder:text-ink-2 h-[52px] w-full bg-white px-3.5 text-[1.0625rem] font-medium md:px-4 md:text-lg"
       />
     </>
   );
@@ -126,7 +126,9 @@ export function TownBrowser({ towns }: { towns: Town[] }) {
               onClick={() => setView(v)}
               className={cn(
                 'min-h-11 flex-1 font-semibold capitalize',
-                view === v ? 'bg-ink text-white' : 'bg-white',
+                view === v
+                  ? 'bg-ink text-white'
+                  : 'active:bg-navy-tint bg-white',
               )}
             >
               {v}
@@ -147,13 +149,19 @@ export function TownBrowser({ towns }: { towns: Town[] }) {
                 <li key={t.id} className={cn(on && 'bg-navy-tint')}>
                   <button
                     type="button"
-                    aria-pressed={on}
+                    aria-expanded={on}
                     onClick={() => setSelected(on ? '' : t.id)}
-                    className="border-rule text-navy flex min-h-[54px] w-full items-center justify-between gap-3 border-b px-[18px] text-left text-lg leading-tight font-semibold md:px-6 lg:min-h-[46px] lg:px-2 lg:text-base"
+                    className="border-rule text-navy active:bg-navy-tint flex min-h-[54px] w-full items-center justify-between gap-3 border-b px-[18px] text-left text-lg leading-tight font-semibold md:px-6 lg:min-h-[46px] lg:px-2 lg:text-base"
                   >
                     {t.name}
                     <span className="text-ink-2 text-base font-normal lg:hidden">
-                      {on ? 'Close' : t.type === 'city' ? 'City' : ''}
+                      {on ? (
+                        <span aria-hidden="true">Close</span>
+                      ) : t.type === 'city' ? (
+                        'City'
+                      ) : (
+                        ''
+                      )}
                     </span>
                   </button>
                   {/* Phones open the details right under the town. */}
@@ -193,7 +201,7 @@ export function TownBrowser({ towns }: { towns: Town[] }) {
             )}
           >
             <p className="text-ink-2 text-base">{kind(town)}</p>
-            <h2 className="mb-3.5 text-[32px] leading-[1.1] font-bold tracking-tight">
+            <h2 className="mb-3.5 text-[2rem] leading-[1.1] font-bold tracking-tight">
               {town.name}
             </h2>
             <TownDetails town={town} />

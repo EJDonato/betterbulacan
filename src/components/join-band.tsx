@@ -52,7 +52,7 @@ export function JoinBand({
         )}
       >
         <div className="flex flex-[1_1_560px] flex-col gap-1.5 md:gap-2.5">
-          <h2 className="text-2xl leading-tight font-bold tracking-tight md:text-[34px]">
+          <h2 className="text-2xl leading-tight font-bold tracking-tight md:text-[2.125rem]">
             Built by Bulakeños, for Bulakeños
           </h2>
           <p className="max-w-[36em]">

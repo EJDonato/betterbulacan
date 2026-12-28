@@ -33,9 +33,9 @@ const docYears = [
   ...new Set(documents.flatMap((d) => (d.year ? [d.year] : []))),
 ].sort();
 
-const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[34px]';
+const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[2.125rem]';
 const textLink =
-  'text-navy hover:text-navy-2 inline-flex min-h-12 items-center font-semibold underline underline-offset-4 md:min-h-11';
+  'text-navy hover:text-navy-2 active:text-navy-2 inline-flex min-h-12 items-center font-semibold underline underline-offset-4 md:min-h-11';
 
 export default function HomePage() {
   return (
@@ -63,7 +63,7 @@ export default function HomePage() {
             <h1 className="text-[clamp(2.3rem,5vw,4.25rem)] leading-[1.03] font-bold tracking-[-0.03em] text-balance">
               Find Bulacan government information in one place.
             </h1>
-            <p className="text-[17px] leading-normal md:max-w-[32em] md:text-xl">
+            <p className="text-[1.0625rem] leading-normal md:max-w-[32em] md:text-xl">
               Provincial services, all {lgus.length} cities and towns, and
               public documents, gathered by volunteers from official sources.
             </p>
@@ -78,11 +78,11 @@ export default function HomePage() {
                   name="q"
                   type="search"
                   placeholder="Amilyar, rabis, tax clearance"
-                  className="text-ink placeholder:text-ink-2 h-[52px] min-w-0 flex-1 bg-white px-3.5 text-[17px] font-medium md:h-14 md:px-5 md:text-lg"
+                  className="text-ink placeholder:text-ink-2 h-[52px] min-w-0 flex-1 bg-white px-3.5 text-[1.0625rem] font-medium md:h-14 md:px-5 md:text-lg"
                 />
                 <button
                   type="submit"
-                  className="bg-navy-ink px-[18px] font-semibold text-white hover:opacity-90 md:px-7"
+                  className="bg-navy-ink px-[18px] font-semibold text-white hover:opacity-90 active:opacity-90 md:px-7"
                 >
                   Search
                 </button>
@@ -126,24 +126,24 @@ export default function HomePage() {
             <li key={s.id}>
               <Link
                 href={`/services/${s.id}`}
-                className="border-rule text-ink hover:bg-navy-tint flex min-h-16 items-center justify-between gap-x-3.5 border-b px-[18px] py-2.5 md:flex-wrap md:items-baseline md:gap-x-6 md:gap-y-1 md:px-3 md:py-5"
+                className="border-rule text-ink hover:bg-navy-tint active:bg-navy-tint flex min-h-16 items-center justify-between gap-x-3.5 border-b px-[18px] py-2.5 md:flex-wrap md:items-baseline md:gap-x-6 md:gap-y-1 md:px-3 md:py-5"
               >
                 <span className="flex min-w-0 flex-col md:flex-[1_1_320px]">
                   <span
                     lang="fil"
-                    className="font-heading text-navy text-lg leading-snug font-semibold md:text-[21px]"
+                    className="font-heading text-navy text-lg leading-snug font-semibold md:text-[1.3125rem]"
                   >
                     {s.name}
                   </span>
                   {/* Phones show the time here, where wider screens show the office. */}
-                  <span className="text-ink-2 text-[15px] md:text-base">
+                  <span className="text-ink-2 text-[0.9375rem] md:text-base">
                     <span className="hidden md:inline">{s.office}</span>
                     <span lang="fil" className="md:hidden">
                       {s.processing_time}
                     </span>
                   </span>
                 </span>
-                <span className="flex shrink-0 gap-6 text-[15px] md:text-base">
+                <span className="flex shrink-0 gap-6 text-[0.9375rem] md:text-base">
                   {s.processing_time ? (
                     <span lang="fil" className="hidden font-medium md:inline">
                       {s.processing_time}
@@ -181,7 +181,7 @@ export default function HomePage() {
               {documents.length} public documents of the Province, collected so
               far
             </h2>
-            <p className="text-ink-2 max-w-[34em] text-base md:text-[17px]">
+            <p className="text-ink-2 max-w-[34em] text-base md:text-[1.0625rem]">
               Each filled square is a document a volunteer found on an official
               page. Tap one to open it. Empty squares are years we haven&apos;t
               found yet.
@@ -216,7 +216,7 @@ export default function HomePage() {
                   <tr key={type}>
                     <th
                       scope="row"
-                      className="pr-2 text-left text-sm leading-tight font-medium md:text-[15px]"
+                      className="pr-2 text-left text-sm leading-tight font-medium md:text-[0.9375rem]"
                     >
                       {type}
                     </th>
@@ -228,7 +228,7 @@ export default function HomePage() {
                             <a
                               href={doc.url}
                               rel="noreferrer"
-                              className="bg-navy-2 hover:bg-navy-ink block h-full"
+                              className="bg-navy-2 hover:bg-navy-ink active:bg-navy-ink block h-full"
                             >
                               <span className="sr-only">
                                 {type} {y}
@@ -248,7 +248,7 @@ export default function HomePage() {
             </table>
             <div
               aria-hidden="true"
-              className="flex gap-6 pt-2 text-[15px] md:pl-[38%]"
+              className="flex gap-6 pt-2 text-[0.9375rem] md:pl-[38%]"
             >
               <span className="flex items-center gap-2">
                 <span className="bg-navy-2 size-4" />
@@ -283,7 +283,7 @@ export default function HomePage() {
             <li key={id}>
               <Link
                 href={`/lgus/${id}`}
-                className="border-rule text-navy hover:bg-navy-tint hover:text-navy-ink flex h-full min-h-13 items-center border-b px-3 py-1 leading-snug font-semibold"
+                className="border-rule text-navy hover:bg-navy-tint active:bg-navy-tint hover:text-navy-ink active:text-navy-ink flex h-full min-h-13 items-center border-b px-3 py-1 leading-snug font-semibold"
               >
                 {name}
               </Link>

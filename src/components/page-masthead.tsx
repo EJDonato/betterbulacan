@@ -40,7 +40,7 @@ export function PageMasthead({
             {title}
           </h1>
           {lede ? (
-            <p className="mt-1.5 max-w-[38em] text-[17px] leading-snug">
+            <p className="mt-1.5 max-w-[38em] text-[1.0625rem] leading-snug">
               {lede}
             </p>
           ) : null}

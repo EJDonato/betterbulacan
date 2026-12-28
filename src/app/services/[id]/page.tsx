@@ -25,7 +25,7 @@ export async function generateMetadata({
   };
 }
 
-const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[28px]';
+const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[1.75rem]';
 
 export default async function ServicePage({
   params,
@@ -60,12 +60,14 @@ export default async function ServicePage({
                   v.length > 40 && 'col-span-full',
                 )}
               >
-                <dt className="text-ink-2 text-[15px] md:text-base">{k}</dt>
+                <dt className="text-ink-2 text-[0.9375rem] md:text-base">
+                  {k}
+                </dt>
                 <dd
                   lang={v === 'Free' ? undefined : 'fil'}
                   className={cn(
                     'font-heading leading-tight font-bold tracking-tight break-words',
-                    v.length > 40 ? 'text-lg' : 'text-[19px] md:text-2xl',
+                    v.length > 40 ? 'text-lg' : 'text-[1.1875rem] md:text-2xl',
                   )}
                 >
                   {v}
@@ -86,7 +88,7 @@ export default async function ServicePage({
           {s.requirements?.length ? (
             <section>
               <h2 className={h2}>What to bring</h2>
-              <p className="text-ink-2 mt-1 mb-3 text-base md:mt-1.5 md:mb-4 md:text-[17px]">
+              <p className="text-ink-2 mt-1 mb-3 text-base md:mt-1.5 md:mb-4 md:text-[1.0625rem]">
                 Tick each one off when you have it.
               </p>
               <RequirementsChecklist items={s.requirements} />
@@ -102,10 +104,10 @@ export default async function ServicePage({
                     key={n}
                     className="border-rule flex gap-4 border-b py-3 md:gap-6 md:py-5"
                   >
-                    <span className="font-heading text-navy w-5 flex-none text-[30px] leading-[1.1] font-bold tracking-tight md:w-8 md:text-[40px] md:leading-none">
+                    <span className="font-heading text-navy w-5 flex-none text-[1.875rem] leading-[1.1] font-bold tracking-tight md:w-8 md:text-[2.5rem] md:leading-none">
                       {n + 1}
                     </span>
-                    <span className="text-lg font-semibold break-words md:text-[19px]">
+                    <span className="text-lg font-semibold break-words md:text-[1.1875rem]">
                       {step}
                     </span>
                   </li>
@@ -130,10 +132,10 @@ export default async function ServicePage({
         </div>
 
         <aside className="border-rule bg-paper-2 -mx-[18px] flex flex-[1_1_320px] flex-col gap-3.5 border-t px-[18px] py-[22px] md:mx-0 md:gap-5 md:border md:p-7">
-          <h2 className="text-xl font-bold tracking-tight md:text-[21px] md:font-semibold">
+          <h2 className="text-xl font-bold tracking-tight md:text-[1.3125rem] md:font-semibold">
             Copied from the official Charter
           </h2>
-          <p className="text-base md:text-[17px]">
+          <p className="text-base md:text-[1.0625rem]">
             If this page and the Citizen&apos;s Charter disagree, the Charter is
             right.
           </p>
@@ -149,7 +151,7 @@ export default async function ServicePage({
                 href={s.source_url}
                 cover="/charter-cover.jpg"
               />
-              <p className="font-mono text-[13px] leading-relaxed font-medium uppercase md:text-sm">
+              <p className="font-mono text-[0.8125rem] leading-relaxed font-medium uppercase md:text-sm">
                 Last checked {formatDate(s.last_checked)}
               </p>
             </>
