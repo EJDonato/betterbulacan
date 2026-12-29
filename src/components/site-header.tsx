@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -42,11 +43,15 @@ export function SiteHeader() {
         )}
       >
         <div className="flex items-center gap-2.5">
-          <Link
-            href="/"
-            className="font-heading text-ink flex min-h-12 items-center text-xl font-bold tracking-tight lg:min-h-11 lg:text-[1.3125rem]"
-          >
-            Better Bulacan
+          <Link href="/" className="flex min-h-12 items-center py-1">
+            <Image
+              src="/logos/better-bulacan-logo.svg"
+              alt="Better Bulacan"
+              width={111}
+              height={44}
+              loading="eager"
+              className="h-10 w-auto lg:h-11"
+            />
           </Link>
           <span className="bg-navy-2 px-2 py-0.5 font-mono text-xs font-bold tracking-[0.2em] text-white uppercase">
             Beta
