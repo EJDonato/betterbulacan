@@ -1,3 +1,4 @@
+import budgetsJson from '../../data/budgets.json';
 import documentsJson from '../../data/documents.json';
 import hotlinesJson from '../../data/hotlines.json';
 import lgusJson from '../../data/lgus.json';
@@ -43,6 +44,19 @@ export type Document = {
   date_added: string;
 };
 
+export type Budget = {
+  id: string;
+  lgu: string;
+  year: number;
+  column: string;
+  total: string;
+  lines: { name: string; amount: string; source_page: string }[];
+  notes?: string;
+  url: string;
+  source_url: string;
+  last_checked: string;
+};
+
 export type Hotline = {
   id: string;
   name: string;
@@ -59,6 +73,7 @@ export const lgus = lgusJson as Lgu[];
 export const services = servicesJson as Service[];
 export const documents = documentsJson as Document[];
 export const hotlines = hotlinesJson as Hotline[];
+export const budgets = budgetsJson as Budget[];
 
 // The 2026 Citizen's Charter. Its cover, public/charter-cover.jpg, is shown wherever it's the source.
 export const CHARTER_URL =

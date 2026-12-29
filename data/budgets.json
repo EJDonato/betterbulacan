@@ -1,0 +1,45 @@
+[
+  {
+    "id": "province-budget-2026",
+    "lgu": "province",
+    "year": 2026,
+    "column": "Budget Year Proposed (2026)",
+    "total": "9,571,233,500.00",
+    "lines": [
+      {
+        "name": "Appropriation for Development Programs/Projects (Development Fund)",
+        "amount": "1,273,541,184.20",
+        "source_page": "9"
+      },
+      {
+        "name": "Drug & Medicines",
+        "amount": "1,092,370,480.00",
+        "source_page": "8"
+      },
+      {
+        "name": "Salaries and Wages-Regular",
+        "amount": "900,493,224.00",
+        "source_page": "7"
+      },
+      {
+        "name": "Financial Assistance/Subsidy",
+        "amount": "676,569,000.00",
+        "source_page": "9"
+      },
+      {
+        "name": "Other Maintenance & Operating Expenses",
+        "amount": "555,309,100.00",
+        "source_page": "9"
+      },
+      {
+        "name": "Salaries and Wages-Casual",
+        "amount": "542,493,516.00",
+        "source_page": "7"
+      }
+    ],
+    "notes": "The 6 largest lines in FDPP Form 1b - Annual Budget Report, Summary (PDF pages 7-9), not counting sub-totals. The total is its Total Appropriation.",
+    "url": "https://bulacan.gov.ph/wp-content/uploads/2026/03/AnnualBudget_2026.pdf",
+    "source_url": "https://bulacan.gov.ph/government/full-disclosure-report/",
+    "last_checked": "2026-12-29"
+  }
+]
