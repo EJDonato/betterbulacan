@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Form from 'next/form';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { BudgetBreakdown } from '@/app/_components/budget-breakdown';
 import { TownPicker } from '@/app/_components/town-picker';
 import { budgets, documents, isFree, lgus, services } from '@/lib/data';
@@ -38,6 +39,20 @@ const docYears = [
 const budget = budgets
   .filter((b) => b.lgu === 'province')
   .sort((a, b) => b.year - a.year)[0];
+
+// Cities and towns whose volunteers run their own Better LGU portal.
+const portals = lgus.filter((l) => l.better_lgu_url);
+
+// Each portal's own logo or icon, copied from its site into public/logos/better-lgus/.
+const PORTAL_LOGOS: Record<string, string> = {
+  bulakan: 'bulakan.svg',
+  'city-of-malolos': 'city-of-malolos.png',
+  'city-of-meycauayan': 'city-of-meycauayan.svg',
+  obando: 'obando.svg',
+  paombong: 'paombong.png',
+  plaridel: 'plaridel.svg',
+  'san-miguel': 'san-miguel.svg',
+};
 
 const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[2.125rem]';
 const textLink =
@@ -98,7 +113,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Phones get a town picker here. Wider screens show every town further down. */}
+      {/* Phones get a town picker here. Wider screens show every town further down, next to the portals. */}
       <section className={cn(CONTAINER_CLASS, 'pt-3.5 pb-6 md:hidden')}>
         <h2 className="mb-2.5 text-2xl leading-tight font-bold tracking-tight">
           Your city or town
@@ -282,24 +297,107 @@ export default function HomePage() {
         aria-labelledby="towns"
         className={cn(
           CONTAINER_CLASS,
-          'hidden flex-col gap-6 py-[72px] md:flex',
+          'flex flex-col gap-6 py-8 md:gap-8 md:py-[72px]',
         )}
       >
-        <h2 id="towns" className={h2}>
-          Go straight to your city or town
-        </h2>
-        <ul className="border-ink grid grid-cols-[repeat(auto-fit,minmax(min(190px,100%),1fr))] border-t-2">
-          {lgus.map(({ id, name }) => (
-            <li key={id}>
-              <Link
-                href={`/lgus/${id}`}
-                className="border-rule text-navy hover:bg-navy-tint active:bg-navy-tint hover:text-navy-ink active:text-navy-ink flex h-full min-h-13 items-center border-b px-3 py-1 leading-snug font-semibold"
+        <div className="flex flex-col gap-2 md:gap-3">
+          {/* Phones already have the town picker, so here they only see the portals. */}
+          <h2 id="towns" className={h2}>
+            <span className="md:hidden">
+              Towns with their own Better portal
+            </span>
+            <span className="hidden md:inline">
+              Go straight to your city or town
+            </span>
+          </h2>
+          <p className="text-ink-2 max-w-[40em] text-base md:text-[1.0625rem]">
+            {portals.length} of {lgus.length} cities and towns have their own
+            Better portal, built by volunteers from that town. Each one opens on
+            its own site.
+          </p>
+        </div>
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-3 md:gap-4">
+          {portals.map((l) => (
+            <li
+              key={l.id}
+              className="border-navy flex flex-col border-2 bg-white"
+            >
+              <a
+                href={l.better_lgu_url ?? undefined}
+                rel="noreferrer"
+                className="hover:bg-navy-tint active:bg-navy-tint flex flex-1 items-start gap-3 px-4 pt-4 pb-3"
               >
-                {name}
+                {PORTAL_LOGOS[l.id] ? (
+                  <Image
+                    src={`/logos/better-lgus/${PORTAL_LOGOS[l.id]}`}
+                    alt=""
+                    width={52}
+                    height={52}
+                    className="size-13 shrink-0 object-contain"
+                  />
+                ) : null}
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="font-heading text-navy text-xl leading-snug font-semibold">
+                    Better {l.name.replace(/^City of /, '')}
+                  </span>
+                  {/* Long addresses break only after a dot. */}
+                  <span className="text-ink-2 text-[0.9375rem]">
+                    {new URL(l.better_lgu_url ?? '').hostname
+                      .split('.')
+                      .map((part, n) => (
+                        <Fragment key={n}>
+                          {n ? (
+                            <>
+                              .<wbr />
+                            </>
+                          ) : null}
+                          {part}
+                        </Fragment>
+                      ))}
+                  </span>
+                  <span className="sr-only">(opens their own site)</span>
+                </span>
+                <span aria-hidden="true" className="text-navy text-xl">
+                  ↗
+                </span>
+              </a>
+              <Link
+                href={`/lgus/${l.id}`}
+                className="border-rule text-navy hover:bg-navy-tint active:bg-navy-tint flex min-h-12 items-center border-t px-4 text-[0.9375rem] font-semibold underline underline-offset-4 md:min-h-11"
+              >
+                <span className="sr-only">{l.name}</span> On Better Bulacan
               </Link>
             </li>
           ))}
         </ul>
+        <p className="text-ink-2">
+          No portal for your town yet?{' '}
+          <Link href="/about#portals" className={textLink}>
+            See how to start one
+          </Link>
+        </p>
+        <div className="hidden flex-col gap-3 md:flex">
+          <h3 className="text-xl font-semibold">
+            All {lgus.length} cities and towns
+          </h3>
+          <ul className="border-ink grid grid-cols-[repeat(auto-fit,minmax(min(190px,100%),1fr))] border-t-2">
+            {lgus.map(({ id, name, better_lgu_url }) => (
+              <li key={id}>
+                <Link
+                  href={`/lgus/${id}`}
+                  className="border-rule text-navy hover:bg-navy-tint active:bg-navy-tint hover:text-navy-ink active:text-navy-ink flex h-full min-h-13 flex-col justify-center border-b px-3 py-1 leading-snug font-semibold"
+                >
+                  {name}
+                  {better_lgu_url ? (
+                    <span className="text-ink-2 font-mono text-xs font-medium uppercase">
+                      Has a Better portal
+                    </span>
+                  ) : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <JoinBand credits={[PHOTO_CREDITS.barasoain, PHOTO_CREDITS.angat]} />
