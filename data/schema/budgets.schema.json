@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "lgu": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "year": {
+        "type": "integer",
+        "minimum": 1900,
+        "maximum": 2100
+      },
+      "column": {
+        "type": "string",
+        "minLength": 1
+      },
+      "total": {
+        "type": "string",
+        "pattern": "^\\d{1,3}(,\\d{3})*\\.\\d{2}$"
+      },
+      "lines": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "amount": {
+              "type": "string",
+              "pattern": "^\\d{1,3}(,\\d{3})*\\.\\d{2}$"
+            },
+            "source_page": {
+              "type": "string"
+            }
+          },
+          "required": ["name", "amount", "source_page"],
+          "additionalProperties": false
+        }
+      },
+      "notes": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://"
+      },
+      "source_url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://"
+      },
+      "last_checked": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    "required": [
+      "id",
+      "lgu",
+      "year",
+      "column",
+      "total",
+      "lines",
+      "url",
+      "source_url",
+      "last_checked"
+    ],
+    "additionalProperties": false
+  }
+}

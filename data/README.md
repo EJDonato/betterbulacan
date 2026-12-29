@@ -77,3 +77,22 @@ A wrong number can cost someone time in an emergency, so **only use official sou
 | `notes`        | Anything that doesn't fit elsewhere                                    |
 | `source_url`   | The official page or document                                          |
 | `last_checked` | Date you checked the source                                            |
+
+## `budgets.json`: budget figures
+
+Figures from an Annual Budget, copied **exactly as printed**, commas and centavos included, so anyone can find them in the PDF.
+
+| Field          | What it is                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| `id`           | Unique short name                                                                             |
+| `lgu`          | `id` from `lgus.json`, or `"province"` for the Provincial Government                          |
+| `year`         | Budget year                                                                                   |
+| `column`       | Heading of the column the figures come from, for example "Budget Year Proposed (2026)"        |
+| `total`        | The total as written, for example `"9,571,233,500.00"`                                        |
+| `lines`        | Lines from the same column: `name` and `amount` as written, and the PDF page as `source_page` |
+| `notes`        | Which lines were copied and from which table                                                  |
+| `url`          | Direct link to the budget document                                                            |
+| `source_url`   | The page where you found the document                                                         |
+| `last_checked` | Date you checked the figures against the document                                             |
+
+`npm run validate:data` also checks that the lines don't add up to more than the total.

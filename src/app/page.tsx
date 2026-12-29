@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Form from 'next/form';
 import Image from 'next/image';
 import Link from 'next/link';
+import { BudgetBreakdown } from '@/app/_components/budget-breakdown';
 import { TownPicker } from '@/app/_components/town-picker';
-import { documents, isFree, lgus, services } from '@/lib/data';
+import { budgets, documents, isFree, lgus, services } from '@/lib/data';
 import { JoinBand, PHOTO_CREDITS } from '@/components/join-band';
 import { CONTAINER_CLASS } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -32,6 +33,11 @@ const docTypes = Object.entries(
 const docYears = [
   ...new Set(documents.flatMap((d) => (d.year ? [d.year] : []))),
 ].sort();
+
+// The Province's latest budget in budgets.json.
+const budget = budgets
+  .filter((b) => b.lgu === 'province')
+  .sort((a, b) => b.year - a.year)[0];
 
 const h2 = 'text-2xl leading-tight font-bold tracking-tight md:text-[2.125rem]';
 const textLink =
@@ -165,6 +171,10 @@ export default function HomePage() {
           </Link>
         </p>
       </section>
+
+      {budget ? (
+        <BudgetBreakdown budget={budget} h2={h2} textLink={textLink} />
+      ) : null}
 
       <section
         aria-labelledby="documents"

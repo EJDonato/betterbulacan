@@ -6,7 +6,7 @@ import addFormats from 'ajv-formats';
 const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
-const files = ['lgus', 'services', 'documents', 'hotlines'];
+const files = ['lgus', 'services', 'documents', 'hotlines', 'budgets'];
 const data = {};
 const errors = [];
 
@@ -32,11 +32,19 @@ const lguIds = new Set(data.lgus.map((l) => l.id));
 if (lguIds.has(PROVINCE))
   errors.push(`lgus.json: "${PROVINCE}" is a reserved id`);
 lguIds.add(PROVINCE);
-for (const name of ['documents', 'hotlines']) {
+for (const name of ['documents', 'hotlines', 'budgets']) {
   for (const { id, lgu } of data[name]) {
     if (!lguIds.has(lgu))
       errors.push(`${name}.json: "${id}" has unknown lgu "${lgu}"`);
   }
+}
+
+// The lines are part of the total, so together they can't be more than it.
+const amount = (s) => Number(s.replaceAll(',', ''));
+for (const { id, total, lines } of data.budgets) {
+  const sum = lines.reduce((n, l) => n + amount(l.amount), 0);
+  if (sum > amount(total))
+    errors.push(`budgets.json: "${id}" lines add up to more than its total`);
 }
 
 if (errors.length) {
